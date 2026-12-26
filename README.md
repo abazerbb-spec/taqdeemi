@@ -1,6 +1,17 @@
 # تقديمي · Taqdeemi
 *منصة التقديم والتحقق على داتافلو للكوادر الطبية — CREATED & POWERED BY Abazar Bakheet*
 
+## النشر على رابط مباشر (Render)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abazerbb-spec/taqdeemi)
+
+1. اضغط الزر أعلاه وسجّل الدخول إلى Render بحساب GitHub.
+2. اكتب **ACCESS_PIN**، وهو رمز الدخول إلى المنصة (6 أرقام أو أكثر). أما **ANTHROPIC_API_KEY** فاختياري لقراءة أقوى.
+3. اضغط **Apply**، وبعد اكتمال البناء يظهر رابط مثل `https://taqdeemi.onrender.com`.
+
+في النسخة السحابية يعمل متصفح DataFlow على الخادم، وتظهر صفحته داخل المنصة في خطوات OTP وCAPTCHA والموافقة، فتلمس الخانة وتكتب الرمز من جوالك. لا يُسمح بكتابة بيانات البطاقة عبر المنصة؛ الدفع يتم مباشرة في موقع DataFlow. الخطة المجانية تنام بعد فترة خمول وتُحذف ملفاتها عند إعادة التشغيل.
+
+**Cloud deploy (EN):** click the button, sign in with GitHub, set `ACCESS_PIN` (and optionally `ANTHROPIC_API_KEY`), then Apply. OTP/CAPTCHA steps show the live DataFlow page inside Taqdeemi; card fields are blocked — pay on DataFlow directly.
+
 ## التشغيل
 1. انقر نقراً مزدوجاً على **start.bat**. في المرة الأولى تُثبَّت المكتبات المطلوبة، ثم تفتح المنصة في المتصفح تلقائياً.
 2. أبقِ النافذة السوداء مفتوحة طوال استخدام المنصة.

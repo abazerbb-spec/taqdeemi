@@ -24,6 +24,7 @@ function applyLang() {
   document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
   document.title = t("brand");
   $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $$("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
   $$(".top-actions .ghost").forEach((el) => {               // phones show only the icon
     const m = el.textContent.match(/^(\S+)\s+(.*)$/);
     if (m) el.innerHTML = `<span class="ico">${m[1]}</span><span class="lbl"> ${esc(m[2])}</span>`;
@@ -528,10 +529,45 @@ async function pollRun() {
     $("#waitIcon").textContent = ic;
     $("#waitTitle").textContent = t(key);
     $("#waitMsg").textContent = st.waiting.message;
+    const remote = !!st.waiting.remote;
+    $("#remoteBox").classList.toggle("hidden", !remote);
+    $("#waitModal .modal-box").classList.toggle("wide", remote);
+    $("#waitHelp").textContent = t(remote ? "waitHelpRemote" : "waitHelp");
     $("#waitModal").classList.remove("hidden");
-  } else $("#waitModal").classList.add("hidden");
+    if (remote) refreshScreen();
+  } else { $("#waitModal").classList.add("hidden"); clearTimeout(screenTimer); }
   if (st.state === "running") runTimer = setTimeout(pollRun, 1000);
 }
+
+// ---------------- remote screen (cloud mode) ----------------
+let screenTimer = null;
+function refreshScreen() {
+  clearTimeout(screenTimer);
+  if ($("#waitModal").classList.contains("hidden") || $("#remoteBox").classList.contains("hidden")) return;
+  const img = new Image();
+  img.onload = () => { $("#remoteImg").src = img.src; screenTimer = setTimeout(refreshScreen, 1200); };
+  img.onerror = () => { screenTimer = setTimeout(refreshScreen, 1500); };
+  img.src = "/api/run/screen?t=" + Date.now();
+}
+async function remoteInput(cmd) {
+  try { await post("/api/run/input", cmd); } catch (e) { toast(e.message, true); }
+  setTimeout(refreshScreen, 600);
+}
+$("#remoteImg").addEventListener("click", (e) => {
+  const r = e.target.getBoundingClientRect();
+  remoteInput({ type: "click", x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height });
+});
+function sendRemoteText() {
+  const v = $("#remoteText").value;
+  if (!v) return;
+  remoteInput({ type: "text", text: v });
+  $("#remoteText").value = "";
+}
+$("#remoteSend").onclick = sendRemoteText;
+$("#remoteText").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendRemoteText(); } });
+$$("#remoteBox [data-key]").forEach((b) => (b.onclick = () => remoteInput({ type: "key", key: b.dataset.key })));
+$("#remoteZoom").onclick = () => $("#remoteBox .remote-screen").classList.toggle("zoom");
+$$("#remoteBox [data-scroll]").forEach((b) => (b.onclick = () => remoteInput({ type: "scroll", dy: +b.dataset.scroll })));
 
 // ---------------- settings & history ----------------
 const openModal = (id) => $(id).classList.remove("hidden");

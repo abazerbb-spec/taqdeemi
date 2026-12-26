@@ -1,0 +1,16 @@
+# One-click deploy on Render (Blueprint). Created & Powered by Abazar Bakheet
+services:
+  - type: web
+    name: taqdeemi
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login
+    autoDeploy: true
+    envVars:
+      - key: TAQDEEMI_CLOUD
+        value: "1"
+      - key: ACCESS_PIN          # the code you type to open the platform
+        sync: false
+      - key: ANTHROPIC_API_KEY   # optional: stronger document reading
+        sync: false

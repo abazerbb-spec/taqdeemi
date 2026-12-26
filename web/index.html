@@ -209,7 +209,19 @@
     <div class="modal-icon" id="waitIcon">🖐️</div>
     <h2 id="waitTitle"></h2>
     <div class="modal-msg" id="waitMsg"></div>
-    <p class="muted" data-i18n="waitHelp"></p>
+    <div class="remote hidden" id="remoteBox">
+      <p class="muted small" data-i18n="remoteHint"></p>
+      <div class="remote-screen"><img id="remoteImg" alt="DataFlow"></div>
+      <div class="remote-bar">
+        <input id="remoteText" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="remotePh">
+        <button class="primary" id="remoteSend" data-i18n="remoteSend"></button>
+      </div>
+      <div class="remote-keys">
+        <button data-key="Enter">Enter ↵</button><button data-key="Tab">Tab ⇥</button>
+        <button data-key="Backspace">⌫</button><button data-scroll="-500">▲</button><button data-scroll="500">▼</button><button id="remoteZoom">🔍</button>
+      </div>
+    </div>
+    <p class="muted" id="waitHelp" data-i18n="waitHelp"></p>
     <button class="primary big" id="btnContinue" data-i18n="doneContinue"></button>
   </div>
 </div>

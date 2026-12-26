@@ -26,6 +26,7 @@ from rich.prompt import Confirm
 console = Console()
 ELEMENT_ACTIONS = ["click", "fill", "select", "check", "upload"]
 ACTIONS = ["human", "stop", "goto", "for_each", "wait"] + ELEMENT_ACTIONS
+SENSITIVE = re.compile(r"password|card|cvv|cvc|cc-|cardholder|iban|security.?code|IFRAME", re.I)
 FORBIDDEN = re.compile(r"card|cvv|cvc|expiry.?(month|year)|cardholder|iban|password", re.I)
 
 
@@ -115,13 +116,62 @@ class Runner:
 
     def _human(self, msg: str, kind: str = "manual"):
         if self.ui:
+            if self.page is not None and self.headless:
+                self.ui.pump = self._pump
+                self._screen(force=True)
             return self.ui.wait(msg, kind)
         icons = {"captcha": "🧩", "otp": "🔐", "signature": "✍️", "payment": "💳", "terms": "📄", "manual": "🖐️"}
         self._print(f"{icons.get(kind,'🖐️')} مطلوب منك")
         self._print(f"[bold yellow]{msg}[/]")
         console.input("[cyan]اضغط Enter بعد ما تخلص في نافذة المتصفح... [/]")
 
+    # ----- remote screen (cloud mode: the browser runs headless on the server) -----
+    def _screen(self, force=False):
+        if not (self.ui and self.headless and self.page is not None):
+            return
+        if not force and time.time() - self.ui.screen_at < 0.8:
+            return
+        try:
+            self.ui.screen = self.page.screenshot(type="jpeg", quality=62)
+            self.ui.screen_at = time.time()
+        except Exception:
+            pass
+
+    def _focused_is_sensitive(self) -> bool:
+        try:
+            info = self.page.evaluate("""() => { const e = document.activeElement; if (!e) return '';
+                return [e.tagName === 'IFRAME' ? 'IFRAME' : '', e.type, e.name, e.id, e.autocomplete, e.placeholder, e.getAttribute('aria-label')].join(' '); }""")
+        except Exception:
+            return False
+        return bool(SENSITIVE.search(info or ""))
+
+    def _pump(self):
+        """Apply clicks/keys sent from the web UI, then refresh the screenshot."""
+        did = False
+        while self.ui.cmds:
+            c = self.ui.cmds.pop(0)
+            did = True
+            t = c.get("type")
+            if t == "click":
+                vp = self.page.viewport_size or {"width": 1366, "height": 860}
+                self.page.mouse.click(float(c["x"]) * vp["width"], float(c["y"]) * vp["height"])
+            elif t in ("text", "key"):
+                if self._focused_is_sensitive():
+                    self.ui.say("⛔ " + ("Card/password fields cannot be typed through Taqdeemi. Pay directly on DataFlow."
+                                        if self.lang == "en" else
+                                        "لا يمكن كتابة بيانات البطاقة أو كلمات السر عبر تقديمي. أكمل الدفع مباشرة في موقع DataFlow."))
+                    continue
+                if t == "text":
+                    self.page.keyboard.type(str(c.get("text", ""))[:200], delay=25)
+                else:
+                    self.page.keyboard.press(" " if c["key"] == "Space" else c["key"])
+            elif t == "scroll":
+                self.page.mouse.wheel(0, max(-2000, min(2000, float(c.get("dy") or 0))))
+            self.page.wait_for_timeout(250)
+        self._screen(force=did)
+
     def _shot(self, name):
+        self._screen()
         try:
             self.log_dir.mkdir(parents=True, exist_ok=True)
             self.page.screenshot(path=str(self.log_dir / f"{len(self.log):03d}_{name}.png"))
@@ -270,7 +320,13 @@ class Runner:
                 (self.log_dir / "run_log.json").write_text(
                     json.dumps(self.log, ensure_ascii=False, indent=2), encoding="utf-8")
                 self._print(f"[dim]السجل والصور: {self.log_dir}[/]")
-                if self.ui:
+                if self.ui and self.headless:
+                    self._human("Submission reached the payment step. Do NOT enter card details here: open dataflowgroup.com on your phone, "
+                                "sign in with the same email, and pay from 'My cases'. Then press Done."
+                                if self.lang == "en" else
+                                "وصل الطلب إلى مرحلة الدفع. لا تُدخل بيانات البطاقة هنا: افتح موقع DataFlow من جوالك، "
+                                "وسجّل الدخول بنفس الإيميل، وادفع من صفحة طلباتك. ثم اضغط «تم».", "payment")
+                elif self.ui:
                     self.ui.wait("Complete the payment in the browser window. Once you have the case number, press Done to close the browser."
                                  if self.lang == "en" else
                                  "أكمل الدفع في نافذة المتصفح. بعد الحصول على رقم المعاملة اضغط «تم» لإغلاق المتصفح.", "payment")

@@ -362,3 +362,21 @@ html[dir=rtl] .promo-progress span{margin-inline-start:auto}
 .top-actions .ghost{white-space:nowrap}
 @media (max-width:1380px){.brand-sub{display:none}}
 @media (max-width:1180px) and (min-width:641px){.top-actions .ghost .lbl{display:none}.top-actions .ghost{padding:9px 12px}}
+
+/* remote screen (cloud mode) */
+.remote{margin:8px 0 4px}
+.remote .small{font-size:13px;margin:0 0 8px}
+.remote-screen{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;max-height:60vh;overflow-y:auto}
+.remote-screen img{display:block;width:100%;height:auto;cursor:crosshair;min-height:120px}
+.remote-bar{display:flex;gap:8px;margin-top:10px}
+.remote-bar input{flex:1;min-width:0;font-size:16px;direction:ltr}
+.remote-keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.remote-keys button{flex:1;min-width:52px;padding:9px 6px;border-radius:10px;background:#11171d;border:1px solid var(--line);color:var(--text);font-size:14px}
+#waitModal .modal-box.wide{max-width:900px}
+.remote-bar button,.remote-keys button{width:auto!important}
+.remote-bar button{flex:0 0 auto;padding-inline:22px}
+.remote-bar input{flex:1 1 auto}
+.remote-screen{overflow:auto}
+.remote-screen.zoom img{width:230%;max-width:none}
+.remote-screen{direction:ltr}
+.remote-keys button{min-width:44px}

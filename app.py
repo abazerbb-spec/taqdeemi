@@ -32,13 +32,17 @@ if getattr(sys, "frozen", False):              # running as the packaged .exe
     DATA = Path(sys.executable).resolve().parent                        # writable: next to the .exe
 else:
     ROOT = DATA = Path(__file__).resolve().parent
+if os.environ.get("TAQDEEMI_DATA"):                                    # cloud: writable data folder
+    DATA = Path(os.environ["TAQDEEMI_DATA"]).resolve()
+    DATA.mkdir(parents=True, exist_ok=True)
 WEB = ROOT / "web"
 APPLICANTS = DATA / "applicants"
 SETTINGS_FILE = DATA / "settings.json"
 AUTH = json.loads((ROOT / "authorities.json").read_text(encoding="utf-8"))
-PORT = 8765
+PORT = int(os.environ.get("PORT", "8765"))
+CLOUD = os.environ.get("TAQDEEMI_CLOUD") == "1"
 APP_NAME = "Taqdeemi"
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.1.0"
 AUTHOR = "Abazar Bakheet"
 
 app = Flask(__name__, static_folder=None)
@@ -59,6 +63,10 @@ def with_defaults(s: dict) -> dict:
     s.setdefault("contact_whatsapp", "")
     s.setdefault("contact_email", "")
     s.setdefault("allow_phone", True)
+    if CLOUD:
+        s["allow_phone"] = True
+        if os.environ.get("ACCESS_PIN"):
+            s["access_pin"] = os.environ["ACCESS_PIN"].strip()
     if not s.get("access_pin"):
         import secrets
         s["access_pin"] = f"{secrets.randbelow(900000) + 100000}"
@@ -189,6 +197,11 @@ class UIBridge:
         self.event = threading.Event()
         self.state = "idle"
         self.error = ""
+        self.cmds: list[dict] = []      # remote-screen input queued by the browser UI
+        self.screen: bytes | None = None
+        self.screen_at = 0.0
+        self.pump = None                # set by the runner; runs on the Playwright thread
+        self.remote = False
 
     def say(self, text, end="\n"):
         if self.lines and not self.lines[-1].endswith("\n"):
@@ -196,10 +209,16 @@ class UIBridge:
         else:
             self.lines.append(text + ("\n" if end == "\n" else end))
 
+
     def wait(self, msg, kind="manual"):
         self.event.clear()
-        self.waiting = {"message": msg, "kind": kind, "since": time.time()}
-        self.event.wait()
+        self.waiting = {"message": msg, "kind": kind, "since": time.time(), "remote": self.remote}
+        while not self.event.wait(0.35):
+            if self.pump:
+                try:
+                    self.pump()
+                except Exception as e:
+                    self.say(f"(screen) {type(e).__name__}: {e}")
         self.waiting = None
 
 
@@ -214,7 +233,9 @@ def run_submit(aid: str, dry: bool, lang: str = "ar"):
         case["settings"] = {**case["settings"], **build_settings(read_json(d / "applicant.json", {}))}
         case["approved"] = True
         flow = {"addon": "flow_addon.yaml", "missing": "flow_missing.yaml"}.get(case["settings"].get("mode"), "flow.yaml")
-        portal.Runner(case, ROOT / flow, d / "_dataflow_ready", dry_run=dry, ui=bridge, lang=lang).run()
+        bridge.remote = CLOUD
+        portal.Runner(case, ROOT / flow, d / "_dataflow_ready", dry_run=dry, ui=bridge, lang=lang,
+                      headless=CLOUD).run()
         bridge.state = "done"
     except Exception as e:
         bridge.state, bridge.error = "error", f"{type(e).__name__}: {e}"
@@ -225,6 +246,8 @@ from flask import make_response, redirect
 
 
 def _is_local() -> bool:
+    if CLOUD:  # behind a proxy every request must pass the PIN
+        return False
     return request.remote_addr in ("127.0.0.1", "::1")
 
 
@@ -326,7 +349,8 @@ INSTALL = {"state": "idle", "log": ""}
 def health():
     ok = ocr.tesseract_ok(recheck=INSTALL["state"] in ("done", "error"))
     return jsonify({"tesseract": ok, "langs": sorted(ocr._STATE.get("langs", [])),
-                    "ai": bool(load_settings().get("api_key")), "windows": sys.platform.startswith("win"),
+                    "ai": bool(load_settings().get("api_key") or os.environ.get("ANTHROPIC_API_KEY")),
+                    "windows": sys.platform.startswith("win") and not CLOUD, "cloud": CLOUD,
                     "install": INSTALL["state"]})
 
 
@@ -533,6 +557,32 @@ def run_status():
                     "error": b.error, "applicant": RUN["applicant"]})
 
 
+@app.get("/api/run/screen")
+def run_screen():
+    b = RUN["bridge"]
+    if not b or not b.screen:
+        return ("", 204)
+    r = make_response(b.screen)
+    r.headers["Content-Type"] = "image/jpeg"
+    r.headers["Cache-Control"] = "no-store"
+    return r
+
+
+@app.post("/api/run/input")
+def run_input():
+    b = RUN["bridge"]
+    if not b or not b.waiting:
+        return jsonify({"error": "not waiting"}), 409
+    c = request.get_json(force=True) or {}
+    if c.get("type") not in ("click", "text", "key", "scroll"):
+        return jsonify({"error": "bad input"}), 400
+    if c["type"] == "key" and c.get("key") not in ("Enter", "Tab", "Backspace", "Escape", "ArrowDown", "ArrowUp", "Space"):
+        return jsonify({"error": "bad key"}), 400
+    if len(b.cmds) < 50:
+        b.cmds.append({k: c.get(k) for k in ("type", "x", "y", "text", "key", "dy")})
+    return jsonify({"ok": True})
+
+
 @app.post("/api/run/continue")
 def run_continue():
     if RUN["bridge"]:
@@ -552,8 +602,11 @@ if __name__ == "__main__":
     ip = lan_ip()
     print(f"\n  {APP_NAME} v{APP_VERSION} — CREATED & POWERED BY {AUTHOR}")
     print(f"  Computer: {url}")
-    if host == "0.0.0.0" and ip:
+    if host == "0.0.0.0" and ip and not CLOUD:
         print(f"  Phone (same Wi-Fi): http://{ip}:{PORT}   PIN: {s['access_pin']}")
     print("  Keep this window open while using the platform.\n")
-    threading.Timer(1.2, lambda: webbrowser.open(url)).start()
+    if CLOUD:
+        host = "0.0.0.0"
+    else:
+        threading.Timer(1.2, lambda: webbrowser.open(url)).start()
     app.run(host=host, port=PORT, debug=False, threaded=True)

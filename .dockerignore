@@ -1,0 +1,12 @@
+.git
+applicants/
+settings.json
+browser_profile/
+run_logs/
+_dataflow_ready/
+__pycache__/
+*.pyc
+dist/
+build/
+*.spec
+.installed*
