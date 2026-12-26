@@ -67,6 +67,9 @@ def with_defaults(s: dict) -> dict:
         s["allow_phone"] = True
         if os.environ.get("ACCESS_PIN"):
             s["access_pin"] = os.environ["ACCESS_PIN"].strip()
+        elif os.environ.get("PIN_SEED"):  # stable 6-digit PIN derived from a secret Render generates
+            import hashlib
+            s["access_pin"] = f"{int(hashlib.sha256(os.environ['PIN_SEED'].encode()).hexdigest(), 16) % 900000 + 100000}"
     if not s.get("access_pin"):
         import secrets
         s["access_pin"] = f"{secrets.randbelow(900000) + 100000}"
@@ -607,6 +610,7 @@ if __name__ == "__main__":
     print("  Keep this window open while using the platform.\n")
     if CLOUD:
         host = "0.0.0.0"
+        print(f"  ACCESS PIN: {s['access_pin']}   (visible only in your Render logs)", flush=True)
     else:
         threading.Timer(1.2, lambda: webbrowser.open(url)).start()
     app.run(host=host, port=PORT, debug=False, threaded=True)

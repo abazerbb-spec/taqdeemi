@@ -5,7 +5,7 @@
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abazerbb-spec/taqdeemi)
 
 1. اضغط الزر أعلاه وسجّل الدخول إلى Render بحساب GitHub.
-2. اكتب **ACCESS_PIN**، وهو رمز الدخول إلى المنصة (6 أرقام أو أكثر). أما **ANTHROPIC_API_KEY** فاختياري لقراءة أقوى.
+2. رمز الدخول يُنشأ تلقائياً ويظهر في سجل الخدمة (Logs) في Render بعبارة ACCESS PIN. حقل **ANTHROPIC_API_KEY** اختياري لقراءة أقوى.
 3. اضغط **Apply**، وبعد اكتمال البناء يظهر رابط مثل `https://taqdeemi.onrender.com`.
 
 في النسخة السحابية يعمل متصفح DataFlow على الخادم، وتظهر صفحته داخل المنصة في خطوات OTP وCAPTCHA والموافقة، فتلمس الخانة وتكتب الرمز من جوالك. لا يُسمح بكتابة بيانات البطاقة عبر المنصة؛ الدفع يتم مباشرة في موقع DataFlow. الخطة المجانية تنام بعد فترة خمول وتُحذف ملفاتها عند إعادة التشغيل.

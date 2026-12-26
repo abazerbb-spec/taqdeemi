@@ -10,7 +10,7 @@ services:
     envVars:
       - key: TAQDEEMI_CLOUD
         value: "1"
-      - key: ACCESS_PIN          # the code you type to open the platform
-        sync: false
+      - key: PIN_SEED            # secret; the access PIN is derived from it and printed in the logs
+        generateValue: true
       - key: ANTHROPIC_API_KEY   # optional: stronger document reading
         sync: false
