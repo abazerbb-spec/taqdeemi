@@ -1,0 +1,12 @@
+# personal data & local state — never commit
+applicants/
+settings.json
+browser_profile/
+run_logs/
+_dataflow_ready/
+.installed*
+__pycache__/
+*.pyc
+dist/
+build/
+*.spec

@@ -1,0 +1,917 @@
+{
+ "_note": "Researched from DataFlow and regulator pages, Dec 2026. Always confirm against the authority's current PQR/guide.",
+ "authorities": [
+  {
+   "id": "scfhs",
+   "country_ar": "السعودية",
+   "name_ar": "الهيئة السعودية للتخصصات الصحية (SCFHS)",
+   "territory": "Saudi Arabia",
+   "entity": "Saudi Commission for Health Specialties",
+   "automation": "full",
+   "reference_label": "رقم طلب ممارس بلس (Mumaris+)",
+   "reference_required": false,
+   "before_you_start": "تأكد من تصنيفك المهني على منصة ممارس بلس قبل التقديم.",
+   "required": {
+    "physician": [
+     "passport",
+     "degree",
+     "license"
+    ],
+    "dentist": [
+     "passport",
+     "degree",
+     "license"
+    ],
+    "pharmacist": [
+     "passport",
+     "degree",
+     "license"
+    ],
+    "nurse": [
+     "passport",
+     "degree",
+     "license"
+    ],
+    "specialist": [
+     "passport",
+     "degree",
+     "license"
+    ],
+    "technician": [
+     "passport",
+     "degree",
+     "license"
+    ],
+    "fresh_graduate": [
+     "passport",
+     "degree"
+    ]
+   },
+   "recommended": [
+    "internship",
+    "postgraduate",
+    "experience"
+   ],
+   "notes": [
+    "تشمل الباقة مؤهلاً علمياً واحداً وترخيصاً واحداً، وأي مستند إضافي برسوم إضافية.",
+    "إن لم يكن لديك ترخيص من آخر بلد عملت فيه: خطاب تزكية + شهادة خبرة."
+   ],
+   "fees": "من 500 إلى 600 ريال للباقة الأساسية + 300 ريال لكل مستند إضافي",
+   "turnaround": "نحو 25 يوم عمل (14 يوماً مع الخدمة السريعة)",
+   "packages": [
+    {
+     "name": "طبيب / طبيب أسنان (ترخيص جديد)",
+     "includes": "مؤهل علمي واحد + ترخيص واحد",
+     "price": "600 ريال",
+     "name_en": "Physician / Dentist (new license)",
+     "includes_en": "1 qualification + 1 license",
+     "price_en": "SAR 600"
+    },
+    {
+     "name": "تمريض / صيدلة / فنيين (ترخيص جديد)",
+     "includes": "مؤهل علمي واحد + ترخيص واحد",
+     "price": "500 ريال",
+     "name_en": "Nursing / Pharmacy / Technicians (new license)",
+     "includes_en": "1 qualification + 1 license",
+     "price_en": "SAR 500"
+    },
+    {
+     "name": "حديث تخرج",
+     "includes": "مؤهل علمي واحد",
+     "price": "600 ريال",
+     "name_en": "Fresh graduate",
+     "includes_en": "1 qualification",
+     "price_en": "SAR 600"
+    },
+    {
+     "name": "تجديد طبيب/أسنان",
+     "includes": "مستند واحد حسب التصنيف",
+     "price": "400 ريال",
+     "name_en": "Renewal – physician/dentist",
+     "includes_en": "1 document per classification",
+     "price_en": "SAR 400"
+    },
+    {
+     "name": "تجديد غير الأطباء",
+     "includes": "مستند واحد حسب التصنيف",
+     "price": "350 ريال",
+     "name_en": "Renewal – non-physician",
+     "includes_en": "1 document per classification",
+     "price_en": "SAR 350"
+    },
+    {
+     "name": "مستند إضافي",
+     "includes": "لكل مستند",
+     "price": "300 ريال",
+     "name_en": "Additional document",
+     "includes_en": "per document",
+     "price_en": "SAR 300"
+    },
+    {
+     "name": "خدمة سريعة (14 يوم عمل)",
+     "includes": "إضافة",
+     "price": "500 ريال",
+     "name_en": "Express (14 working days)",
+     "includes_en": "add-on",
+     "price_en": "SAR 500"
+    },
+    {
+     "name": "نقل تقرير",
+     "includes": "",
+     "price": "200 ريال",
+     "name_en": "Report transfer",
+     "includes_en": "",
+     "price_en": "SAR 200"
+    }
+   ],
+   "currency": "SAR",
+   "country_en": "Saudi Arabia",
+   "name_en": "Saudi Commission for Health Specialties (SCFHS)",
+   "reference_label_en": "Mumaris+ application number",
+   "before_you_start_en": "Check your professional classification on Mumaris+ before applying.",
+   "notes_en": [
+    "The package covers one qualification and one license; each additional document costs extra.",
+    "If you have no license from your last country of practice: an endorsement letter + an experience certificate."
+   ],
+   "fees_en": "SAR 500–600 for the base package + SAR 300 per additional document",
+   "turnaround_en": "About 25 working days (14 with Express)",
+   "group_package": {
+    "physician": 0,
+    "dentist": 0,
+    "pharmacist": 1,
+    "nurse": 1,
+    "specialist": 1,
+    "technician": 1,
+    "fresh_graduate": 2
+   },
+   "addon_fees": {
+    "default": "300 ريال",
+    "default_en": "SAR 300",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "dhp",
+   "country_ar": "قطر",
+   "name_ar": "إدارة الكوادر الصحية - وزارة الصحة العامة (DHP-MOPH)",
+   "territory": "Qatar",
+   "entity": "Department of Healthcare Professions",
+   "automation": "full",
+   "reference_label": "",
+   "reference_required": false,
+   "before_you_start": "تعتمد قطر مزوّدَين للتحقق (DataFlow و Quadrabay)، وهذه المنصة تقدّم عبر DataFlow.",
+   "required": {
+    "physician": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "dentist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "pharmacist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "nurse": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "specialist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "technician": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "fresh_graduate": [
+     "passport",
+     "degree"
+    ]
+   },
+   "recommended": [
+    "postgraduate",
+    "good_standing"
+   ],
+   "notes": [
+    "للأطباء وأطباء الأسنان: التحقق من مؤهلين علميين كحد أقصى + ترخيص واحد.",
+    "توجد صفحة مخصصة لشهادة حسن السير المهني (Good Standing).",
+    "تطلب مؤسسة حمد الطبية خبرة آخر 5 سنوات + أعلى مؤهل دراسات عليا.",
+    "تعميم وزارة الصحة القطرية السابق يذكر 1,100 و900، بينما قائمة داتافلو الأحدث تذكر 1,210 و990. السعر المعتمد هو الظاهر في البوابة.",
+    "الإضافات وفق التعميم: مؤهل إضافي 400، حسن سير 300، خبرة إضافية 300، ترخيص إضافي 180، خدمة سريعة 492 ريالاً قطرياً."
+   ],
+   "fees": "من 600 إلى 1,210 ريالاً قطرياً حسب الفئة (قائمة أسعار داتافلو)",
+   "turnaround": "متوسط 14 يوم عمل مع الخدمة السريعة",
+   "packages": [
+    {
+     "name": "A: أطباء وأطباء أسنان",
+     "includes": "حتى مؤهلين + ترخيص + خبرة آخر 5 سنوات (حتى 3 جهات)",
+     "price": "1,210 ريال قطري",
+     "name_en": "A: Physicians & dentists",
+     "includes_en": "Up to 2 qualifications + license + last 5 yrs experience (max 3 employers)",
+     "price_en": "QAR 1,210"
+    },
+    {
+     "name": "B: مهن صحية مساندة / طب تكميلي",
+     "includes": "مؤهل + ترخيص + خبرة آخر 5 سنوات (حتى 3 جهات)",
+     "price": "990 ريال قطري",
+     "name_en": "B: Allied health / complementary medicine",
+     "includes_en": "Qualification + license + last 5 yrs experience (max 3 employers)",
+     "price_en": "QAR 990"
+    },
+    {
+     "name": "E: تمريض / صيدلة",
+     "includes": "مؤهل + ترخيص + خبرة آخر 3 سنوات (حتى 3 جهات)",
+     "price": "990 ريال قطري",
+     "name_en": "E: Nurses / pharmacists",
+     "includes_en": "Qualification + license + last 3 yrs experience (max 3 employers)",
+     "price_en": "QAR 990"
+    },
+    {
+     "name": "F: متدرب بدون خبرة",
+     "includes": "مؤهل واحد",
+     "price": "600 ريال قطري",
+     "name_en": "F: Trainee, no experience",
+     "includes_en": "1 qualification",
+     "price_en": "QAR 600"
+    },
+    {
+     "name": "G: ممرض أخصائي / ممارس / معلم",
+     "includes": "حتى مؤهلين + ترخيص + خبرة آخر 5 سنوات",
+     "price": "1,210 ريال قطري",
+     "name_en": "G: Clinical nurse specialist / practitioner / educator",
+     "includes_en": "Up to 2 qualifications + license + last 5 yrs experience",
+     "price_en": "QAR 1,210"
+    },
+    {
+     "name": "H: طبيب زائر",
+     "includes": "ترخيص واحد",
+     "price": "300 ريال قطري",
+     "name_en": "H: Visiting physician",
+     "includes_en": "1 license",
+     "price_en": "QAR 300"
+    },
+    {
+     "name": "I: شهادات حسن سير",
+     "includes": "2-3 شهادات",
+     "price": "550 ريال قطري",
+     "name_en": "I: Good standing certificates",
+     "includes_en": "2–3 certificates",
+     "price_en": "QAR 550"
+    },
+    {
+     "name": "J: حسن سير + خبرة",
+     "includes": "شهادة حسن سير + آخر خبرة",
+     "price": "550 ريال قطري",
+     "name_en": "J: Good standing + employment",
+     "includes_en": "Good standing + most recent employment",
+     "price_en": "QAR 550"
+    },
+    {
+     "name": "K: مساندة - مؤهل فقط",
+     "includes": "مؤهل واحد",
+     "price": "400 ريال قطري",
+     "name_en": "K: Allied – education only",
+     "includes_en": "1 qualification",
+     "price_en": "QAR 400"
+    }
+   ],
+   "currency": "QAR",
+   "country_en": "Qatar",
+   "name_en": "Department of Healthcare Professions – MOPH (DHP)",
+   "before_you_start_en": "Qatar approves two verification providers (DataFlow and Quadrabay). This platform applies through DataFlow.",
+   "notes_en": [
+    "Physicians & dentists: up to two qualifications + one license.",
+    "There is a dedicated Good Standing certificate page.",
+    "Hamad Medical Corporation requires the last 5 years of experience + the highest postgraduate degree.",
+    "The older MOPH circular lists QAR 1,100 and 900; DataFlow's newer price list shows 1,210 and 990. The price shown in the portal is final.",
+    "Add-ons per the circular: extra qualification 400, good standing 300, extra experience 300, extra license 180, Express 492 QAR."
+   ],
+   "fees_en": "QAR 600–1,210 depending on category (DataFlow price list)",
+   "turnaround_en": "Average 14 working days with Express",
+   "reference_label_en": "",
+   "group_package": {
+    "physician": 0,
+    "dentist": 0,
+    "specialist": 1,
+    "technician": 1,
+    "nurse": 2,
+    "pharmacist": 2,
+    "fresh_graduate": 3
+   },
+   "addon_fees": {
+    "default": "300 ريال قطري",
+    "default_en": "QAR 300",
+    "degree": "400 ريال قطري",
+    "postgraduate": "400 ريال قطري",
+    "internship": "400 ريال قطري",
+    "license": "180 ريال قطري",
+    "good_standing": "300 ريال قطري",
+    "experience": "300 ريال قطري",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "dha",
+   "country_ar": "الإمارات",
+   "name_ar": "هيئة الصحة بدبي (DHA)",
+   "territory": "United Arab Emirates",
+   "entity": "Dubai Health Authority",
+   "automation": "partial",
+   "reference_label": "الرقم الموحّد من منصة شريان (DHA Unique ID)",
+   "reference_required": true,
+   "before_you_start": "يجب أولاً التسجيل في منصة شريان (Sheryan) وتقديم طلب الترخيص للحصول على الرقم الموحّد، ثم يبدأ التحقق عبر داتافلو.",
+   "required": {
+    "physician": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "dentist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "pharmacist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "nurse": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "specialist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "technician": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "fresh_graduate": [
+     "passport",
+     "degree"
+    ]
+   },
+   "recommended": [
+    "internship",
+    "postgraduate",
+    "good_standing"
+   ],
+   "notes": [
+    "يحدد فريق الاعتماد في هيئة الصحة بدبي المستندات المطلوبة للتحقق.",
+    "راجع متطلبات المؤهلات الموحّدة (PQR) لتخصصك.",
+    "رسوم طلب هيئة الصحة بدبي نفسها: 200 درهم (منفصلة عن رسوم داتافلو)."
+   ],
+   "fees": "لا تنشر داتافلو أسعاراً رسمية لهذه الجهة. يُرجَّح أنها قريبة من أسعار وزارة الصحة الإماراتية (أطباء 1,235، تمريض 935 درهماً + 5% ضريبة) لكنها غير مؤكدة — السعر النهائي يظهر في البوابة.",
+   "turnaround": "حسب الباقة",
+   "packages": [],
+   "currency": "AED",
+   "country_en": "UAE",
+   "name_en": "Dubai Health Authority (DHA)",
+   "reference_label_en": "DHA Unique ID (from Sheryan)",
+   "before_you_start_en": "First register on Sheryan and submit your license application to get the Unique ID; DataFlow verification follows.",
+   "notes_en": [
+    "DHA's credentialing team decides which documents need verification.",
+    "Check the Unified PQR for your profession.",
+    "DHA's own application fee: AED 200 (separate from DataFlow)."
+   ],
+   "fees_en": "DataFlow publishes no official prices for this authority. Likely close to MOHAP (physicians AED 1,235, nurses 935 + 5% VAT) but unconfirmed — the final price appears in the portal.",
+   "turnaround_en": "Depends on package",
+   "group_package": {},
+   "addon_fees": {
+    "default": "300 درهم + 5% ضريبة",
+    "default_en": "AED 300 + 5% VAT",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "doh",
+   "country_ar": "الإمارات",
+   "name_ar": "دائرة الصحة - أبوظبي (DOH)",
+   "territory": "United Arab Emirates",
+   "entity": "Department of Health - Abu Dhabi",
+   "automation": "full",
+   "reference_label": "",
+   "reference_required": false,
+   "before_you_start": "قدّم طلب التحقق قبل مرحلة التقييم في دائرة الصحة. جواز السفر هو إثبات الهوية الوحيد المقبول.",
+   "required": {
+    "physician": [
+     "passport",
+     "degree",
+     "license",
+     "experience",
+     "good_standing"
+    ],
+    "dentist": [
+     "passport",
+     "degree",
+     "license",
+     "experience",
+     "good_standing"
+    ],
+    "pharmacist": [
+     "passport",
+     "degree",
+     "license",
+     "experience",
+     "good_standing"
+    ],
+    "nurse": [
+     "passport",
+     "degree",
+     "license",
+     "experience",
+     "good_standing"
+    ],
+    "specialist": [
+     "passport",
+     "degree",
+     "license",
+     "experience",
+     "good_standing"
+    ],
+    "technician": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "fresh_graduate": [
+     "passport",
+     "degree"
+    ]
+   },
+   "recommended": [
+    "internship",
+    "postgraduate"
+   ],
+   "notes": [
+    "يُرفع الترخيص بوجهيه.",
+    "يجب أن يكون الاسم متطابقاً في جميع المستندات، وإلا ستطلب البوابة التصحيح.",
+    "يجب رفع جميع المستندات عند التقديم، ولا يمكن إضافتها لاحقاً."
+   ],
+   "fees": "لا تنشر داتافلو أسعاراً رسمية لهذه الجهة. يُرجَّح أنها قريبة من أسعار وزارة الصحة الإماراتية (أطباء 1,235، تمريض 935 درهماً + 5% ضريبة) لكنها غير مؤكدة — السعر النهائي يظهر في البوابة.",
+   "turnaround": "حسب الباقة",
+   "packages": [],
+   "currency": "AED",
+   "country_en": "UAE",
+   "name_en": "Department of Health – Abu Dhabi (DOH)",
+   "before_you_start_en": "Apply for verification before the DOH evaluation stage. A passport is the only accepted ID.",
+   "notes_en": [
+    "Upload the license front and back.",
+    "Your name must match across all documents or the portal will ask for a correction.",
+    "All documents must be submitted at application time — none can be added later."
+   ],
+   "fees_en": "DataFlow publishes no official prices for this authority. Likely close to MOHAP (physicians AED 1,235, nurses 935 + 5% VAT) but unconfirmed — the final price appears in the portal.",
+   "turnaround_en": "Depends on package",
+   "reference_label_en": "",
+   "group_package": {},
+   "addon_fees": {
+    "default": "300 درهم + 5% ضريبة",
+    "default_en": "AED 300 + 5% VAT",
+    "confirmed": false
+   }
+  },
+  {
+   "id": "mohap",
+   "country_ar": "الإمارات",
+   "name_ar": "وزارة الصحة ووقاية المجتمع (MOHAP)",
+   "territory": "United Arab Emirates",
+   "entity": "Ministry of Health and Prevention",
+   "automation": "partial",
+   "reference_label": "رقم طلب التقييم في وزارة الصحة",
+   "reference_required": true,
+   "before_you_start": "يبدأ طلب التقييم من موقع وزارة الصحة الإماراتية، وبعد التقديم يصلك رابط الدفع والتحقق عبر داتافلو.",
+   "required": {
+    "physician": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "dentist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "pharmacist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "nurse": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "specialist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "technician": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "fresh_graduate": [
+     "passport",
+     "degree"
+    ]
+   },
+   "recommended": [
+    "internship",
+    "postgraduate",
+    "good_standing"
+   ],
+   "notes": [
+    "يجب أن تكون الشهادة معتمدة في الإمارات، وأن تكون نتيجة تقرير داتافلو إيجابية.",
+    "عند الانتقال من أبوظبي أو دبي: يجب أن يكون الترخيص سارياً أو منتهياً منذ أقل من 6 أشهر.",
+    "رسوم تقييم الوزارة نفسها: أطباء 500 درهم، تمريض 400، مهن مساندة 300 (منفصلة عن رسوم داتافلو)."
+   ],
+   "fees": "أطباء 1,235 درهماً، تمريض وغير الأطباء 935 درهماً، مستند إضافي 300 درهم — جميعها + 5% ضريبة (صفحة دفع داتافلو للوزارة)",
+   "turnaround": "حسب الباقة",
+   "packages": [
+    {
+     "name": "أطباء وأطباء أسنان (أخصائي/استشاري)",
+     "includes": "",
+     "price": "1,235 درهم + 5% ضريبة",
+     "name_en": "Physicians & dentists (specialist/consultant)",
+     "includes_en": "",
+     "price_en": "AED 1,235 + 5% VAT"
+    },
+    {
+     "name": "غير الأطباء (فنيين، صيادلة)",
+     "includes": "",
+     "price": "935 درهم + 5% ضريبة",
+     "name_en": "Non-physicians (technicians, pharmacists)",
+     "includes_en": "",
+     "price_en": "AED 935 + 5% VAT"
+    },
+    {
+     "name": "تمريض",
+     "includes": "",
+     "price": "935 درهم + 5% ضريبة",
+     "name_en": "Nursing",
+     "includes_en": "",
+     "price_en": "AED 935 + 5% VAT"
+    },
+    {
+     "name": "حديث تخرج من جامعة إماراتية",
+     "includes": "مؤهل فقط",
+     "price": "300 درهم + 5% ضريبة",
+     "name_en": "Fresh graduate from a UAE university",
+     "includes_en": "Education only",
+     "price_en": "AED 300 + 5% VAT"
+    },
+    {
+     "name": "مستند إضافي",
+     "includes": "لكل نوع مستند",
+     "price": "300 درهم + 5% ضريبة",
+     "name_en": "Additional document",
+     "includes_en": "per document type",
+     "price_en": "AED 300 + 5% VAT"
+    },
+    {
+     "name": "نقل تقرير من جهة إماراتية",
+     "includes": "",
+     "price": "100 درهم",
+     "name_en": "Report transfer (UAE regulator)",
+     "includes_en": "",
+     "price_en": "AED 100"
+    },
+    {
+     "name": "نقل تقرير من جهة خارج الإمارات",
+     "includes": "",
+     "price": "200 درهم",
+     "name_en": "Report transfer (non-UAE regulator)",
+     "includes_en": "",
+     "price_en": "AED 200"
+    }
+   ],
+   "currency": "AED",
+   "country_en": "UAE",
+   "name_en": "Ministry of Health and Prevention (MOHAP)",
+   "reference_label_en": "MOHAP evaluation request number",
+   "before_you_start_en": "The evaluation starts on the MOHAP website; after submitting you receive the DataFlow payment/verification link.",
+   "notes_en": [
+    "The qualification must be recognized in the UAE and the DataFlow report must be positive.",
+    "Transferring from DOH/DHA: the license must be valid or expired for under 6 months.",
+    "MOHAP's own evaluation fee: physicians AED 500, nurses 400, allied 300 (separate from DataFlow)."
+   ],
+   "fees_en": "Physicians AED 1,235, nurses & non-physicians 935, additional document 300 — all + 5% VAT (DataFlow MOHAP payment page)",
+   "turnaround_en": "Depends on package",
+   "group_package": {
+    "physician": 0,
+    "dentist": 0,
+    "pharmacist": 1,
+    "specialist": 1,
+    "technician": 1,
+    "nurse": 2,
+    "fresh_graduate": 3
+   },
+   "addon_fees": {
+    "default": "300 درهم + 5% ضريبة",
+    "default_en": "AED 300 + 5% VAT",
+    "confirmed": true
+   }
+  },
+  {
+   "id": "omsb",
+   "country_ar": "سلطنة عمان",
+   "name_ar": "المجلس العماني للاختصاصات الطبية (OMSB)",
+   "territory": "Oman",
+   "entity": "Oman Medical Specialty Board",
+   "automation": "full",
+   "reference_label": "",
+   "reference_required": false,
+   "before_you_start": "الدفع بالبطاقة الائتمانية فقط.",
+   "required": {
+    "physician": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "dentist": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "pharmacist": [
+     "passport",
+     "degree",
+     "experience"
+    ],
+    "nurse": [
+     "passport",
+     "degree",
+     "license",
+     "experience"
+    ],
+    "specialist": [
+     "passport",
+     "degree",
+     "experience"
+    ],
+    "technician": [
+     "passport",
+     "degree",
+     "experience"
+    ],
+    "fresh_graduate": [
+     "passport",
+     "degree"
+    ]
+   },
+   "recommended": [
+    "postgraduate",
+    "name_change"
+   ],
+   "notes": [
+    "يتقدّم أطباء الأسنان ضمن فئة الأطباء.",
+    "إن كانت خبرتك أقل من سنتين فيمكن تخطي الخبرة والترخيص في البوابة (Skip).",
+    "شهادة زواج أو تغيير اسم عند اختلاف الاسم (تُطلب غالباً لمصر والهند وباكستان وأفغانستان).",
+    "المطلوب: صورة الشهادة الأصلية + ظهرها بالأختام + كشف الدرجات إن وُجد.",
+    "في البوابة: الموافقة على خطاب التفويض بزر Consent بعد قراءته كاملاً."
+   ],
+   "fees": "من 80 إلى 135 ريالاً عمانياً حسب الفئة + 50 لكل مستند إضافي",
+   "turnaround": "نحو 14 يوم عمل مع الخدمة السريعة",
+   "packages": [
+    {
+     "name": "أطباء (وأطباء الأسنان)",
+     "includes": "مؤهل + ترخيص + خبرة آخر 3-5 سنوات (حتى 3 جهات)",
+     "price": "135 ريال عماني",
+     "name_en": "Physicians (incl. dentists)",
+     "includes_en": "Qualification + license + last 3–5 yrs (max 3 employers)",
+     "price_en": "OMR 135"
+    },
+    {
+     "name": "تمريض - بكالوريوس",
+     "includes": "مؤهل + ترخيص + خبرة آخر 2-5 سنوات (حتى 3 جهات)",
+     "price": "110 ريال عماني",
+     "name_en": "Nursing – Bachelor",
+     "includes_en": "Qualification + license + last 2–5 yrs (max 3 employers)",
+     "price_en": "OMR 110"
+    },
+    {
+     "name": "تمريض - دبلوم",
+     "includes": "مؤهل + ترخيص + خبرة آخر 3 سنوات (حتى جهتين)",
+     "price": "100 ريال عماني",
+     "name_en": "Nursing – Diploma",
+     "includes_en": "Qualification + license + last 3 yrs (max 2 employers)",
+     "price_en": "OMR 100"
+    },
+    {
+     "name": "صيادلة",
+     "includes": "مؤهل + خبرة آخر 3 سنوات (حتى جهتين)",
+     "price": "110 ريال عماني",
+     "name_en": "Pharmacists",
+     "includes_en": "Qualification + last 3 yrs (max 2 employers)",
+     "price_en": "OMR 110"
+    },
+    {
+     "name": "مهن صحية مساندة",
+     "includes": "مؤهل + خبرة 2-3 سنوات (حتى جهتين)",
+     "price": "80 ريال عماني",
+     "name_en": "Allied health staff",
+     "includes_en": "Qualification + 2–3 yrs (max 2 employers)",
+     "price_en": "OMR 80"
+    },
+    {
+     "name": "باقة مستند واحد / تجديد",
+     "includes": "مؤهل أو ترخيص أو خبرة",
+     "price": "60 ريال عماني",
+     "name_en": "Single document / renewal",
+     "includes_en": "Qualification, license or experience",
+     "price_en": "OMR 60"
+    },
+    {
+     "name": "مستند إضافي",
+     "includes": "لكل مستند",
+     "price": "50 ريال عماني",
+     "name_en": "Additional document",
+     "includes_en": "per document",
+     "price_en": "OMR 50"
+    },
+    {
+     "name": "خدمة سريعة (14 يوم عمل)",
+     "includes": "",
+     "price": "62 ريال عماني",
+     "name_en": "Express (14 working days)",
+     "includes_en": "",
+     "price_en": "OMR 62"
+    },
+    {
+     "name": "نقل تقرير",
+     "includes": "",
+     "price": "25 ريال عماني",
+     "name_en": "Report transfer",
+     "includes_en": "",
+     "price_en": "OMR 25"
+    }
+   ],
+   "currency": "OMR",
+   "country_en": "Oman",
+   "name_en": "Oman Medical Specialty Board (OMSB)",
+   "before_you_start_en": "Payment by credit card only.",
+   "notes_en": [
+    "Dentists apply under the physician category.",
+    "With under 2 years of experience you can Skip the employment and license steps.",
+    "Marriage / name-change certificate if your name differs (often required for Egypt, India, Pakistan, Afghanistan).",
+    "Required: the original certificate + its stamped back page + transcript if available.",
+    "In the portal, accept the LOA with the Consent button after reading it fully."
+   ],
+   "fees_en": "OMR 80–135 depending on category + 50 per additional document",
+   "turnaround_en": "About 14 working days with Express",
+   "reference_label_en": "",
+   "group_package": {
+    "physician": 0,
+    "dentist": 0,
+    "nurse": 1,
+    "pharmacist": 3,
+    "specialist": 4,
+    "technician": 4,
+    "fresh_graduate": 5
+   },
+   "addon_fees": {
+    "default": "50 ريال عماني",
+    "default_en": "OMR 50",
+    "confirmed": true
+   }
+  }
+ ],
+ "professions": [
+  {
+   "group": "physician",
+   "ar": "طبيب بشري",
+   "label": "Physician",
+   "en": "Physician"
+  },
+  {
+   "group": "dentist",
+   "ar": "طبيب أسنان",
+   "label": "Dentist",
+   "en": "Dentist"
+  },
+  {
+   "group": "pharmacist",
+   "ar": "صيدلي",
+   "label": "Pharmacist",
+   "en": "Pharmacist"
+  },
+  {
+   "group": "nurse",
+   "ar": "تمريض / قبالة",
+   "label": "Nurse",
+   "en": "Nurse"
+  },
+  {
+   "group": "specialist",
+   "ar": "أخصائي صحي (مختبرات، أشعة، علاج طبيعي…)",
+   "label": "Allied Health Specialist",
+   "en": "Allied Health Specialist"
+  },
+  {
+   "group": "technician",
+   "ar": "فني صحي",
+   "label": "Allied Health Technician",
+   "en": "Allied Health Technician"
+  },
+  {
+   "group": "fresh_graduate",
+   "ar": "حديث تخرج",
+   "label": "Fresh Graduate",
+   "en": "Fresh graduate"
+  }
+ ],
+ "portal_steps": [
+  "تسجيل الدخول بالإيميل + CAPTCHA + رمز OTP",
+  "Start Application",
+  "اختيار الدولة والجهة",
+  "اختيار الباقة وإضافة مستندات",
+  "البيانات الشخصية: رفع الجواز (البوابة بتقراه) + تأكيد الموبايل برمز OTP",
+  "الترخيص المهني",
+  "الخبرات",
+  "المؤهلات العلمية",
+  "الموافقة على خطاب التفويض (Consent)",
+  "المراجعة",
+  "الدفع"
+ ],
+ "currency_per_usd": {
+  "SAR": 3.75,
+  "QAR": 3.64,
+  "AED": 3.6725,
+  "OMR": 0.3845,
+  "_note": "أسعار صرف ثابتة (مربوطة بالدولار) — للتقريب فقط"
+ },
+ "portal_steps_en": [
+  "Sign in: email + CAPTCHA + OTP",
+  "Start Application",
+  "Choose country & authority",
+  "Choose package & add documents",
+  "Personal details: upload passport (portal scans it) + mobile OTP",
+  "Health license",
+  "Employment",
+  "Education",
+  "Consent to the LOA",
+  "Review",
+  "Payment"
+ ],
+ "service_modes": [
+  {
+   "id": "new",
+   "icon": "🆕",
+   "ar": "تسجيل جديد",
+   "en": "New application",
+   "desc_ar": "أول طلب تحقق على داتافلو: جواز + شهادة + ترخيص (+ خبرات).",
+   "desc_en": "First DataFlow verification: passport + degree + license (+ experience)."
+  },
+  {
+   "id": "addon",
+   "icon": "➕",
+   "ar": "إضافة مستند لطلب قائم",
+   "en": "Add a document to an existing case",
+   "desc_ar": "مستند جديد لم يكن في الطلب الأصلي (خبرة، حسن سير، ماجستير…) — يُرفع في قسم Additional Document ويُدفع رسمه.",
+   "desc_en": "A new document that wasn't in the original application (experience, good standing, master's…) — uploaded under Additional Document, with its fee."
+  },
+  {
+   "id": "missing",
+   "icon": "📎",
+   "ar": "استكمال مستند طلبته داتافلو",
+   "en": "Upload a document DataFlow requested",
+   "desc_ar": "داتافلو أرسلت تطلب مستنداً أو معلومة ناقصة لطلبك الحالي — بدون رسوم إضافية من داتافلو.",
+   "desc_en": "DataFlow emailed asking for a missing document or detail on your current case — no extra DataFlow fee."
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+# DataFlow — add a NEW document to an existing case (Additional Document + fee)
+# Same sign-in as flow.yaml, then the existing case is opened by its DataFlow Case Number.
+# 🔧 CALIBRATE selectors on the first real run (python run.py calibrate).
+
+profile_dir: browser_profile
+portal_url: https://app.dataflowgroup.com/en/onboarding/signin
+
+steps:
+  # ---------- Sign in / sign up (passwordless: email + CAPTCHA + OTP) ✅ VERIFIED
+  - label: فتح بوابة داتافلو
+    label_en: Open the DataFlow portal
+    goto: https://app.dataflowgroup.com/en/onboarding/signin
+
+  - label: إدخال الإيميل
+
+    label_en: Enter email
+    fill: "input[name='email']"
+    value: "{settings.email}"
+    optional: false
+
+  - label: CAPTCHA + الموافقة على الشروط
+
+    label_en: CAPTCHA + accept terms
+    kind: captcha
+    human: |
+      1) اكتب الحروف/الأرقام الظاهرة في الصورة (CAPTCHA)
+      2) حدّد خيار «I agree to the Terms & Conditions»
+      3) اضغط Get OTP
+    human_en: |
+      1) Type the characters shown in the image (CAPTCHA)
+      2) Tick "I agree to the Terms & Conditions"
+      3) Click Get OTP
+
+  - label: رمز التحقق من الإيميل
+
+    label_en: Email OTP
+    kind: otp
+    human: "أدخل رمز OTP المرسل إلى {settings.email} ثم اضغط تأكيد. إن كان هذا أول تسجيل فسيُطلب رقم الجوال ورمز SMS أيضاً."
+    human_en: "Enter the OTP sent to {settings.email} and confirm. On first sign-up you will also be asked for your mobile number and an SMS code."
+
+  # ---------- open the existing case
+  - label: فتح الطلبات
+    label_en: Open my applications
+    click: ["a:has-text('My Applications')", "button:has-text('My Applications')", "text=Applications", "text=Dashboard"]
+    optional: true
+    skip_if_missing: true
+    timeout: 8000
+  - label: فتح الطلب {settings.case_number}
+    label_en: Open case {settings.case_number}
+    click: ["text={settings.case_number}", "[title*='{settings.case_number}']"]
+  - label: التأكد من الطلب
+    label_en: Confirm the case
+    kind: manual
+    human: |
+      تأكد أن الطلب المفتوح هو رقم {settings.case_number} وباسم المتقدّم الصحيح.
+    human_en: |
+      Make sure the open application is case {settings.case_number} for the right applicant.
+  - label: قسم المستندات الإضافية
+    label_en: Additional Document section
+    click: ["button:has-text('Additional Document')", "a:has-text('Additional Document')", "text=Additional Document", "text=Add Document"]
+
+  - label: التراخيص
+    label_en: Licenses
+    for_each: docs.license
+    steps:
+      - label: إضافة ترخيص
+        label_en: Add license
+        click: ["button:has-text('Add License')", "button:has-text('Add')"]
+        optional: true
+        skip_if_missing: true
+        timeout: 4000
+      - label: الجهة المانحة
+        label_en: Issuing authority
+        fill: ["input[name*='authority' i]", "input[name*='issuing' i]", "[aria-label*='Authority' i]"]
+        value: "{item.fields.issuing_authority}"
+      - label: دولة الترخيص
+        label_en: License country
+        select: ["[aria-label*='Country' i]"]
+        value: "{item.fields.country}"
+      - label: رقم الترخيص
+        label_en: License number
+        fill: ["input[name*='licen' i]", "input[name*='registration' i]", "[aria-label*='License Number' i]"]
+        value: "{item.fields.license_number}"
+      - label: تاريخ الإصدار
+        label_en: Issue date
+        fill: ["input[name*='issue' i]", "[aria-label*='Issue Date' i]"]
+        value: "{item.fields.issue_date}"
+        date_format: "%d/%m/%Y"
+      - label: تاريخ الانتهاء
+        label_en: Expiry date
+        fill: ["input[name*='expir' i]", "[aria-label*='Expiry Date' i]"]
+        value: "{item.fields.expiry_date}"
+        date_format: "%d/%m/%Y"
+      - label: رفع الترخيص
+        label_en: Upload license
+        upload: ["input[type='file']"]
+        file: "{item.file}"
+      - label: حفظ الترخيص
+        label_en: Save license
+        click: ["button:has-text('Save')", "button:has-text('Add')"]
+
+  - label: الخبرات
+    label_en: Employment
+    for_each: docs.experience
+    steps:
+      - label: إضافة خبرة
+        label_en: Add employment
+        click: ["button:has-text('Add Employment')", "button:has-text('Add Experience')", "button:has-text('Add')"]
+        optional: true
+        skip_if_missing: true
+        timeout: 4000
+      - label: جهة العمل
+        label_en: Employer
+        fill: ["input[name*='employer' i]", "input[name*='organization' i]", "[aria-label*='Employer' i]"]
+        value: "{item.fields.employer}"
+      - label: عنوان جهة العمل
+        label_en: Employer address
+        fill: ["input[name*='address' i]", "[aria-label*='Address' i]"]
+        value: "{item.fields.employer_address}"
+      - label: الدولة
+        label_en: Country
+        select: ["[aria-label*='Country' i]"]
+        value: "{item.fields.country}"
+      - label: المدينة
+        label_en: City
+        fill: ["input[name*='city' i]"]
+        value: "{item.fields.city}"
+      - label: المسمى الوظيفي
+        label_en: Job title
+        fill: ["input[name*='designation' i]", "input[name*='title' i]", "[aria-label*='Designation' i]"]
+        value: "{item.fields.job_title}"
+      - label: من
+        label_en: From
+        fill: ["input[name*='start' i]", "input[name*='from' i]"]
+        value: "{item.fields.start_date}"
+        date_format: "%d/%m/%Y"
+      - label: إلى
+        label_en: To
+        fill: ["input[name*='end' i]", "input[name*='to' i]"]
+        value: "{item.fields.end_date}"
+        date_format: "%d/%m/%Y"
+      - label: بريد جهة العمل
+        label_en: Employer email
+        fill: ["input[name*='email' i]", "[aria-label*='Email' i]"]
+        value: "{item.fields.employer_email}"
+      - label: رفع شهادة الخبرة
+        label_en: Upload experience certificate
+        upload: ["input[type='file']"]
+        file: "{item.file}"
+      - label: حفظ الخبرة
+        label_en: Save employment
+        click: ["button:has-text('Save')", "button:has-text('Add')"]
+
+  - label: المؤهل — بكالوريوس
+    label_en: Education — degree
+    for_each: docs.degree
+    steps: &edu
+      - label: إضافة مؤهل
+        label_en: Add qualification
+        click: ["button:has-text('Add Education')", "button:has-text('Add')"]
+        optional: true
+        skip_if_missing: true
+        timeout: 4000
+      - label: اسم الجامعة
+        label_en: University
+        fill: ["input[name*='institution' i]", "input[name*='university' i]", "[aria-label*='Institution' i]"]
+        value: "{item.fields.institution}"
+      - label: الدولة
+        label_en: Country
+        select: ["[aria-label*='Country' i]"]
+        value: "{item.fields.country}"
+      - label: المدينة
+        label_en: City
+        fill: ["input[name*='city' i]", "[aria-label*='City' i]"]
+        value: "{item.fields.city}"
+      - label: الدرجة
+        label_en: Degree
+        fill: ["input[name*='degree' i]", "input[name*='qualification' i]", "[aria-label*='Qualification' i]"]
+        value: "{item.fields.degree_title}"
+      - label: التخصص
+        label_en: Major
+        fill: ["input[name*='major' i]", "input[name*='specialization' i]", "[aria-label*='Major' i]"]
+        value: "{item.fields.major}"
+      - label: تاريخ الالتحاق
+        label_en: Start date
+        fill: ["input[name*='start' i]", "input[name*='from' i]", "[aria-label*='Start Date' i]"]
+        value: "{item.fields.start_date}"
+        date_format: "%d/%m/%Y"
+      - label: تاريخ التخرج
+        label_en: Graduation date
+        fill: ["input[name*='end' i]", "input[name*='graduat' i]", "input[name*='to' i]", "[aria-label*='Graduation' i]"]
+        value: "{item.fields.graduation_date}"
+        date_format: "%d/%m/%Y"
+      - label: رفع الشهادة
+        label_en: Upload certificate
+        upload: ["input[type='file']"]
+        file: "{item.file}"
+      - label: حفظ المؤهل
+        label_en: Save qualification
+        click: ["button:has-text('Save')", "button:has-text('Add')"]
+
+  - label: الامتياز
+
+    label_en: Internship
+    for_each: docs.internship
+    steps: *edu
+  - label: الدراسات العليا
+    label_en: Postgraduate
+    for_each: docs.postgraduate
+    steps: *edu
+
+  - label: حسن السير المهني
+
+    label_en: Good standing
+    for_each: docs.good_standing
+    steps:
+      - label: رفع شهادة حسن السير
+        label_en: Upload good standing
+        upload: ["input[type='file'][name*='standing' i]", "input[type='file']"]
+        file: "{item.file}"
+
+
+  - label: مراجعة الإضافة
+    label_en: Review the addition
+    kind: manual
+    human: |
+      راجع المستندات المضافة وتأكد من أن كل مستند في القسم الصحيح.
+    human_en: |
+      Review the added documents and make sure each is in the right section.
+
+  - stop: |
+      ✅ تمت إضافة المستندات للطلب {settings.case_number}.
+      💳 ادفع رسوم المستند الإضافي بنفسك في نفس النافذة.
+      ستصلك رسالة تأكيد على البريد المسجّل {settings.email}.
+    stop_en: |
+      ✅ Documents added to case {settings.case_number}.
+      💳 Pay the additional-document fee yourself in the same window.
+      A confirmation will arrive at the registered email {settings.email}.

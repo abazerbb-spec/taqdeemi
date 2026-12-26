@@ -1,0 +1,108 @@
+[
+ {
+  "en": "Sudan Medical Council",
+  "ar": "المجلس الطبي السوداني",
+  "country": "Sudan",
+  "for": [
+   "physician",
+   "dentist",
+   "pharmacist"
+  ],
+  "doc": [
+   "license",
+   "good_standing"
+  ],
+  "aliases": [
+   "Sudanese Medical Council",
+   "SMC"
+  ]
+ },
+ {
+  "en": "Sudan National Council for Medical and Health Professions",
+  "ar": "المجلس القومي للمهن الطبية والصحية",
+  "country": "Sudan",
+  "for": [
+   "nurse",
+   "specialist",
+   "technician"
+  ],
+  "doc": [
+   "license",
+   "good_standing"
+  ],
+  "aliases": [
+   "National Council for Medical and Health Professions",
+   "Council for Medical and Health Professions"
+  ]
+ },
+ {
+  "en": "Sudan Medical Specialization Board",
+  "ar": "مجلس السودان للتخصصات الطبية",
+  "country": "Sudan",
+  "for": [
+   "physician",
+   "dentist",
+   "pharmacist"
+  ],
+  "doc": [
+   "postgraduate"
+  ],
+  "aliases": [
+   "SMSB"
+  ]
+ },
+ {
+  "en": "Federal Ministry of Health – Sudan",
+  "ar": "وزارة الصحة الاتحادية",
+  "country": "Sudan",
+  "for": [],
+  "doc": [
+   "experience",
+   "internship"
+  ],
+  "aliases": [
+   "Federal Ministry of Health",
+   "FMOH"
+  ]
+ },
+ {
+  "en": "Egyptian Medical Syndicate",
+  "ar": "نقابة أطباء مصر",
+  "country": "Egypt",
+  "for": [
+   "physician"
+  ],
+  "doc": [
+   "license"
+  ],
+  "aliases": [
+   "Egyptian Medical Syndicate"
+  ]
+ },
+ {
+  "en": "Ministry of Health – Saudi Arabia",
+  "ar": "وزارة الصحة السعودية",
+  "country": "Saudi Arabia",
+  "for": [],
+  "doc": [
+   "experience"
+  ],
+  "aliases": [
+   "Saudi Ministry of Health",
+   "MOH KSA"
+  ]
+ },
+ {
+  "en": "Saudi Commission for Health Specialties",
+  "ar": "الهيئة السعودية للتخصصات الصحية",
+  "country": "Saudi Arabia",
+  "for": [],
+  "doc": [
+   "license",
+   "good_standing"
+  ],
+  "aliases": [
+   "SCFHS"
+  ]
+ }
+]

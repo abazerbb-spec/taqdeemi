@@ -1,0 +1,266 @@
+{
+ "fields": [
+  {
+   "ar": [
+    "بكالوريوس الطب والجراحة",
+    "بكالوريوس في الطب والجراحة"
+   ],
+   "en": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+   "patterns": [
+    "M\\.?B\\.?B\\.?S",
+    "M\\.?B\\.?\\s*B\\.?\\s*Ch",
+    "Bachelor of Medicine"
+   ],
+   "major": "Medicine and Surgery",
+   "full_degree": true
+  },
+  {
+   "ar": [
+    "بكالوريوس طب وجراحة الفم والأسنان",
+    "بكالوريوس طب الأسنان",
+    "طب وجراحة الفم والاسنان"
+   ],
+   "en": "Bachelor of Dental Surgery (BDS)",
+   "patterns": [
+    "B\\.?D\\.?S",
+    "Dental Surgery"
+   ],
+   "major": "Dental Surgery",
+   "full_degree": true
+  },
+  {
+   "ar": [
+    "بكالوريوس الصيدلة",
+    "بكالوريوس في الصيدلة"
+   ],
+   "en": "Bachelor of Pharmacy (B.Pharm)",
+   "patterns": [
+    "B\\.?\\s*Pharm",
+    "Bachelor of Pharmacy",
+    "Pharm\\.?\\s*D"
+   ],
+   "major": "Pharmacy",
+   "full_degree": true
+  },
+  {
+   "ar": [
+    "بكالوريوس التمريض",
+    "بكالوريوس علوم التمريض"
+   ],
+   "en": "Bachelor of Science in Nursing",
+   "patterns": [
+    "Nursing"
+   ],
+   "major": "Bachelor of Science in Nursing",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "القبالة"
+   ],
+   "en": "Midwifery",
+   "patterns": [
+    "Midwifery"
+   ],
+   "major": "Midwifery",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "المختبرات الطبية",
+    "علوم المختبرات الطبية"
+   ],
+   "en": "Medical Laboratory Sciences",
+   "patterns": [
+    "Medical Laborator",
+    "Laboratory Sciences"
+   ],
+   "major": "Medical Laboratory Sciences",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "الأشعة",
+    "علوم الأشعة",
+    "التصوير الطبي",
+    "الاشعة والتصوير الطبي"
+   ],
+   "en": "Radiography and Medical Imaging",
+   "patterns": [
+    "Radiograph",
+    "Medical Imaging",
+    "Radiolog"
+   ],
+   "major": "Radiography and Medical Imaging",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "العلاج الطبيعي"
+   ],
+   "en": "Physiotherapy",
+   "patterns": [
+    "Physiotherap",
+    "Physical Therapy"
+   ],
+   "major": "Physiotherapy",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "الهندسة الطبية",
+    "الهندسة الطبية الحيوية"
+   ],
+   "en": "Biomedical Engineering",
+   "patterns": [
+    "Medical Engineering",
+    "Biomedical Engineering"
+   ],
+   "major": "Biomedical Engineering",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "التخدير",
+    "علوم التخدير"
+   ],
+   "en": "Anaesthesia",
+   "patterns": [
+    "Ana?esthesi"
+   ],
+   "major": "Anaesthesia",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "البصريات",
+    "علوم البصريات"
+   ],
+   "en": "Optometry",
+   "patterns": [
+    "Optometr"
+   ],
+   "major": "Optometry",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "التغذية",
+    "التغذية العلاجية"
+   ],
+   "en": "Nutrition and Dietetics",
+   "patterns": [
+    "Nutrition",
+    "Dietetic"
+   ],
+   "major": "Nutrition and Dietetics",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "الصحة العامة"
+   ],
+   "en": "Public Health",
+   "patterns": [
+    "Public Health"
+   ],
+   "major": "Public Health",
+   "full_degree": false
+  },
+  {
+   "ar": [
+    "صحة الأسنان"
+   ],
+   "en": "Dental Hygiene",
+   "patterns": [
+    "Dental Hygien"
+   ],
+   "major": "Dental Hygiene",
+   "full_degree": false
+  }
+ ],
+ "levels": [
+  {
+   "ar": [
+    "دكتوراه الطب",
+    "الدكتوراه في الطب",
+    "دكتوراه في الطب السريري"
+   ],
+   "en": "Doctor of Medicine (MD)",
+   "level": "postgraduate"
+  },
+  {
+   "ar": [
+    "زمالة"
+   ],
+   "en": "Fellowship",
+   "level": "postgraduate"
+  },
+  {
+   "ar": [
+    "دكتوراه",
+    "الدكتوراه",
+    "دكتوراة"
+   ],
+   "en": "Doctor of Philosophy (PhD)",
+   "level": "postgraduate"
+  },
+  {
+   "ar": [
+    "ماجستير",
+    "الماجستير"
+   ],
+   "en": "Master of Science (M.Sc.)",
+   "level": "postgraduate"
+  },
+  {
+   "ar": [
+    "دبلوم عالي",
+    "الدبلوم العالي"
+   ],
+   "en": "Higher Diploma",
+   "level": "postgraduate"
+  },
+  {
+   "ar": [
+    "بكالوريوس",
+    "البكالوريوس",
+    "بكالريوس"
+   ],
+   "en": "Bachelor of Science (B.Sc.)",
+   "level": "degree"
+  },
+  {
+   "ar": [
+    "دبلوم",
+    "الدبلوم",
+    "دبلوم تقني"
+   ],
+   "en": "Diploma",
+   "level": "degree"
+  },
+  {
+   "ar": [
+    "الامتياز",
+    "سنة الامتياز",
+    "التدريب الإلزامي",
+    "فترة الامتياز"
+   ],
+   "en": "Internship",
+   "level": "internship"
+  }
+ ],
+ "grades": {
+  "امتياز": "Excellent",
+  "ممتاز": "Excellent",
+  "جيد جداً": "Very Good",
+  "جيد جدا": "Very Good",
+  "جيد": "Good",
+  "مقبول": "Pass",
+  "مرتبة الشرف": "Honours",
+  "الدرجة الأولى": "First Class",
+  "الدرجة الثانية القسم الأول": "Second Class – Division One",
+  "الدرجة الثانية": "Second Class",
+  "الدرجة الثالثة": "Third Class"
+ }
+}

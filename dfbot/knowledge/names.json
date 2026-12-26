@@ -1,0 +1,707 @@
+{
+ "names": {
+  "محمد": [
+   "MOHAMED",
+   "MOHAMMED",
+   "MUHAMMAD",
+   "MOHAMMAD",
+   "MOHAMAD",
+   "MUHAMMED",
+   "MOHD",
+   "MOHAMMEDAIN"
+  ],
+  "أحمد": [
+   "AHMED",
+   "AHMAD"
+  ],
+  "علي": [
+   "ALI",
+   "ALY"
+  ],
+  "عمر": [
+   "OMER",
+   "OMAR",
+   "UMAR"
+  ],
+  "عثمان": [
+   "OSMAN",
+   "OTHMAN",
+   "USMAN"
+  ],
+  "حسن": [
+   "HASSAN",
+   "HASAN"
+  ],
+  "حسين": [
+   "HUSSEIN",
+   "HUSSAIN",
+   "HUSEIN",
+   "HOSSAIN"
+  ],
+  "إبراهيم": [
+   "IBRAHIM",
+   "IBRAHEEM"
+  ],
+  "إسماعيل": [
+   "ISMAIL",
+   "ISMAEEL"
+  ],
+  "يوسف": [
+   "YOUSIF",
+   "YOUSEF",
+   "YUSUF",
+   "YOUSSEF",
+   "YOSIF"
+  ],
+  "مصطفى": [
+   "MUSTAFA",
+   "MUSTAPHA",
+   "MOSTAFA"
+  ],
+  "خالد": [
+   "KHALID",
+   "KHALED"
+  ],
+  "صلاح": [
+   "SALAH",
+   "SALAHELDIN"
+  ],
+  "آدم": [
+   "ADAM",
+   "ADAMS"
+  ],
+  "موسى": [
+   "MUSA",
+   "MOUSA",
+   "MOSA"
+  ],
+  "عيسى": [
+   "ISSA",
+   "EISA",
+   "ISA"
+  ],
+  "الشيخ": [
+   "ELSHEIKH",
+   "ALSHEIKH",
+   "ELSHEIKH"
+  ],
+  "الأمين": [
+   "ELAMIN",
+   "ALAMIN",
+   "ELAMEEN"
+  ],
+  "الطيب": [
+   "ELTAYEB",
+   "ALTAYEB",
+   "ELTAYIB",
+   "TAYEB"
+  ],
+  "النور": [
+   "ELNOUR",
+   "ALNOUR",
+   "ELNUR",
+   "NOUR",
+   "NUR"
+  ],
+  "الهادي": [
+   "ELHADI",
+   "ALHADI",
+   "HADI"
+  ],
+  "بابكر": [
+   "BABIKER",
+   "BABIKIR",
+   "BABIKR"
+  ],
+  "الصديق": [
+   "ELSIDDIG",
+   "ELSEDDIG"
+  ],
+  "صديق": [
+   "SIDDIG",
+   "SIDDIQ",
+   "SEDDIG"
+  ],
+  "فضل": [
+   "FADL",
+   "FADUL",
+   "FADOL"
+  ],
+  "حامد": [
+   "HAMID",
+   "HAMED"
+  ],
+  "حمد": [
+   "HAMAD"
+  ],
+  "محمود": [
+   "MAHMOUD",
+   "MAHMUD"
+  ],
+  "سليمان": [
+   "SULIMAN",
+   "SULEIMAN",
+   "SULAIMAN"
+  ],
+  "يحيى": [
+   "YAHIA",
+   "YAHYA"
+  ],
+  "زكريا": [
+   "ZAKARIA",
+   "ZAKARIYA"
+  ],
+  "نصر": [
+   "NASR"
+  ],
+  "بشير": [
+   "BASHIR",
+   "BASHEER",
+   "BASHIER"
+  ],
+  "مبارك": [
+   "MUBARAK",
+   "MOBARAK"
+  ],
+  "جعفر": [
+   "GAFAR",
+   "JAAFAR",
+   "JAFAR",
+   "GAAFAR"
+  ],
+  "الحسن": [
+   "ELHASSAN",
+   "ALHASSAN"
+  ],
+  "الفاتح": [
+   "ELFATIH",
+   "ALFATIH",
+   "ELFATEH"
+  ],
+  "الطاهر": [
+   "ELTAHIR",
+   "ALTAHIR",
+   "ELTAHER"
+  ],
+  "المهدي": [
+   "ELMAHDI",
+   "ALMAHDI"
+  ],
+  "الزين": [
+   "ELZEIN",
+   "ALZEIN",
+   "ELZAIN"
+  ],
+  "الخليفة": [
+   "ELKHALIFA",
+   "ALKHALIFA"
+  ],
+  "خليفة": [
+   "KHALIFA"
+  ],
+  "الماحي": [
+   "ELMAHI"
+  ],
+  "البشير": [
+   "ELBASHIR",
+   "ALBASHIR"
+  ],
+  "إدريس": [
+   "IDRIS",
+   "IDREES",
+   "EDRIS"
+  ],
+  "عوض": [
+   "AWAD"
+  ],
+  "عباس": [
+   "ABBAS"
+  ],
+  "سعيد": [
+   "SAEED",
+   "SAID",
+   "SAIED"
+  ],
+  "سيد": [
+   "SAYED",
+   "SAYID",
+   "SID"
+  ],
+  "طه": [
+   "TAHA"
+  ],
+  "ياسين": [
+   "YASSIN",
+   "YASEEN",
+   "YASIN"
+  ],
+  "هاشم": [
+   "HASHIM",
+   "HASHEM"
+  ],
+  "حسب الله": [
+   "HASABALLA",
+   "HASABALLAH"
+  ],
+  "فرح": [
+   "FARAH"
+  ],
+  "نور الدين": [
+   "NOURELDIN",
+   "NURELDIN"
+  ],
+  "عز الدين": [
+   "EZZELDIN",
+   "EZELDIN",
+   "IZZELDIN"
+  ],
+  "بدر الدين": [
+   "BADRELDIN"
+  ],
+  "صلاح الدين": [
+   "SALAHELDIN",
+   "SALAHALDIN"
+  ],
+  "كمال": [
+   "KAMAL"
+  ],
+  "جمال": [
+   "GAMAL",
+   "JAMAL"
+  ],
+  "منصور": [
+   "MANSOUR",
+   "MANSUR"
+  ],
+  "مالك": [
+   "MALIK"
+  ],
+  "أنس": [
+   "ANAS"
+  ],
+  "معاذ": [
+   "MOAZ",
+   "MUAZ",
+   "MUATH"
+  ],
+  "حمزة": [
+   "HAMZA"
+  ],
+  "زياد": [
+   "ZIAD",
+   "ZIYAD"
+  ],
+  "وليد": [
+   "WALEED",
+   "WALID"
+  ],
+  "طارق": [
+   "TARIG",
+   "TARIQ",
+   "TAREK"
+  ],
+  "هشام": [
+   "HISHAM"
+  ],
+  "عادل": [
+   "ADIL",
+   "ADEL"
+  ],
+  "عماد": [
+   "EMAD",
+   "IMAD"
+  ],
+  "أسامة": [
+   "OSAMA",
+   "USAMA"
+  ],
+  "معتز": [
+   "MOATAZ",
+   "MUTAZ",
+   "MOTAZ"
+  ],
+  "مجدي": [
+   "MAGDI",
+   "MAJDI"
+  ],
+  "نزار": [
+   "NIZAR"
+  ],
+  "إلهام": [
+   "ELHAM",
+   "ILHAM"
+  ],
+  "فاطمة": [
+   "FATIMA",
+   "FATMA",
+   "FATIMAH"
+  ],
+  "آمنة": [
+   "AMNA",
+   "AMINA",
+   "AMNAH"
+  ],
+  "عائشة": [
+   "AISHA",
+   "AYSHA",
+   "AYESHA"
+  ],
+  "مريم": [
+   "MARIAM",
+   "MARYAM",
+   "MARIUM"
+  ],
+  "هدى": [
+   "HUDA",
+   "HODA"
+  ],
+  "هبة": [
+   "HIBA",
+   "HEBA"
+  ],
+  "سارة": [
+   "SARA",
+   "SARAH"
+  ],
+  "ريم": [
+   "REEM",
+   "RIM"
+  ],
+  "رانيا": [
+   "RANIA",
+   "RANYA"
+  ],
+  "ندى": [
+   "NADA"
+  ],
+  "صفاء": [
+   "SAFA",
+   "SAFAA"
+  ],
+  "مروة": [
+   "MARWA"
+  ],
+  "سماح": [
+   "SAMAH"
+  ],
+  "أسماء": [
+   "ASMA",
+   "ASMAA"
+  ],
+  "خديجة": [
+   "KHADIJA",
+   "KHADEEJA"
+  ],
+  "زينب": [
+   "ZAINAB",
+   "ZEINAB"
+  ],
+  "سلمى": [
+   "SALMA"
+  ],
+  "نسيبة": [
+   "NUSIBA",
+   "NUSAIBA",
+   "NUSEIBA"
+  ],
+  "تسنيم": [
+   "TASNEEM",
+   "TASNIM"
+  ],
+  "شيماء": [
+   "SHAIMA",
+   "SHAYMAA",
+   "SHIMAA"
+  ],
+  "رحاب": [
+   "REHAB",
+   "RIHAB"
+  ],
+  "إيمان": [
+   "IMAN",
+   "EMAN"
+  ],
+  "منى": [
+   "MUNA",
+   "MONA"
+  ],
+  "أميرة": [
+   "AMIRA",
+   "AMEERA"
+  ],
+  "نهى": [
+   "NUHA",
+   "NOHA"
+  ],
+  "ولاء": [
+   "WALAA"
+  ],
+  "آلاء": [
+   "ALAA"
+  ],
+  "دعاء": [
+   "DOAA",
+   "DUAA"
+  ],
+  "إسراء": [
+   "ISRAA",
+   "ESRAA"
+  ],
+  "هالة": [
+   "HALA"
+  ],
+  "نجلاء": [
+   "NAGLA",
+   "NAJLA"
+  ],
+  "سهام": [
+   "SIHAM",
+   "SEHAM"
+  ],
+  "ابتسام": [
+   "IBTISAM"
+  ],
+  "عفاف": [
+   "AFAF"
+  ],
+  "وفاء": [
+   "WAFAA",
+   "WAFA"
+  ],
+  "سعاد": [
+   "SUAD",
+   "SOAD"
+  ],
+  "نوال": [
+   "NAWAL"
+  ],
+  "أمل": [
+   "AMAL"
+  ],
+  "رشا": [
+   "RASHA"
+  ],
+  "لمياء": [
+   "LAMIA",
+   "LAMYAA"
+  ],
+  "سمية": [
+   "SUMAYA",
+   "SUMAIA",
+   "SOMIA"
+  ],
+  "رقية": [
+   "RUGAYA",
+   "RUQAYA",
+   "ROGIA"
+  ],
+  "حواء": [
+   "HAWA",
+   "HAWAA"
+  ],
+  "نفيسة": [
+   "NAFISA",
+   "NEFISA"
+  ],
+  "ست النساء": [
+   "SITELNISA"
+  ],
+  "محاسن": [
+   "MAHASIN"
+  ],
+  "إخلاص": [
+   "IKHLAS"
+  ],
+  "انتصار": [
+   "INTISAR",
+   "ENTISAR"
+  ]
+ },
+ "abd": {
+  "الله": [
+   "ALLA",
+   "ALLAH",
+   "LLA",
+   "LLAH"
+  ],
+  "الرحمن": [
+   "RAHMAN",
+   "ELRAHMAN",
+   "ALRAHMAN",
+   "RAHAMAN"
+  ],
+  "الرحيم": [
+   "RAHIM",
+   "RAHEEM",
+   "ELRAHIM"
+  ],
+  "العزيز": [
+   "AZIZ",
+   "ELAZIZ",
+   "ALAZIZ"
+  ],
+  "المنعم": [
+   "MONIEM",
+   "MONEIM",
+   "MONEM",
+   "MUNIM",
+   "ELMONIEM"
+  ],
+  "القادر": [
+   "GADIR",
+   "QADIR",
+   "KADIR",
+   "GADER",
+   "ELGADIR"
+  ],
+  "المعز": [
+   "MOEZ",
+   "MOIZ",
+   "MUIZ",
+   "MOAZ",
+   "ELMOEZ"
+  ],
+  "الحميد": [
+   "HAMID",
+   "HAMEED",
+   "ELHAMID"
+  ],
+  "الوهاب": [
+   "WAHAB",
+   "WAHHAB",
+   "ELWAHAB"
+  ],
+  "المجيد": [
+   "MAGID",
+   "MAJID",
+   "MAGEED"
+  ],
+  "الكريم": [
+   "KARIM",
+   "KAREEM",
+   "ELKARIM"
+  ],
+  "الباقي": [
+   "BAGI",
+   "BAQI",
+   "BAGHI",
+   "ELBAGI"
+  ],
+  "الحليم": [
+   "HALIM",
+   "HALEEM"
+  ],
+  "العظيم": [
+   "AZIM",
+   "AZEEM",
+   "ELAZIM"
+  ],
+  "الفتاح": [
+   "FATAH",
+   "FATTAH",
+   "ELFATAH"
+  ],
+  "الناصر": [
+   "NASIR",
+   "NASSER",
+   "NASIR"
+  ],
+  "السلام": [
+   "SALAM",
+   "ELSALAM",
+   "ALSALAM"
+  ],
+  "اللطيف": [
+   "LATIF",
+   "LATEEF"
+  ],
+  "الغني": [
+   "GHANI",
+   "GANI",
+   "ELGHANI"
+  ],
+  "الجليل": [
+   "JALIL",
+   "GALIL",
+   "GALEEL"
+  ],
+  "المالك": [
+   "MALIK"
+  ],
+  "الهادي": [
+   "HADI",
+   "ELHADI"
+  ],
+  "الرازق": [
+   "RAZIG",
+   "RAZIQ",
+   "RAZAG"
+  ],
+  "الغفار": [
+   "GAFAR",
+   "GHAFAR",
+   "GHAFFAR"
+  ],
+  "الواحد": [
+   "WAHID",
+   "WAHED"
+  ],
+  "المطلب": [
+   "MUTALIB",
+   "MOTALIB",
+   "MUTTALIB"
+  ],
+  "الخالق": [
+   "KHALIG",
+   "KHALIQ"
+  ],
+  "المحسن": [
+   "MUHSIN",
+   "MOHSIN"
+  ],
+  "الباسط": [
+   "BASIT",
+   "BASSIT"
+  ],
+  "الماجد": [
+   "MAJID",
+   "MAGID"
+  ],
+  "الحفيظ": [
+   "HAFIZ",
+   "HAFEEZ"
+  ],
+  "الدائم": [
+   "DAIM",
+   "DAYIM"
+  ],
+  "الصمد": [
+   "SAMAD",
+   "SAMMAD"
+  ],
+  "الحي": [
+   "HAI",
+   "HAY"
+  ],
+  "الجبار": [
+   "JABBAR",
+   "GABBAR",
+   "GABAR"
+  ],
+  "العال": [
+   "AAL",
+   "AL"
+  ],
+  "الرؤوف": [
+   "RAOUF",
+   "RAUF"
+  ]
+ },
+ "prefixes": [
+  "ABDEL",
+  "ABDAL",
+  "ABDUL",
+  "ABDU",
+  "ABD"
+ ]
+}

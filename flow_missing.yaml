@@ -1,0 +1,82 @@
+# DataFlow — upload documents DataFlow requested on an existing case (no extra fee)
+# Same sign-in as flow.yaml, then the existing case is opened by its DataFlow Case Number.
+# 🔧 CALIBRATE selectors on the first real run (python run.py calibrate).
+
+profile_dir: browser_profile
+portal_url: https://app.dataflowgroup.com/en/onboarding/signin
+
+steps:
+  # ---------- Sign in / sign up (passwordless: email + CAPTCHA + OTP) ✅ VERIFIED
+  - label: فتح بوابة داتافلو
+    label_en: Open the DataFlow portal
+    goto: https://app.dataflowgroup.com/en/onboarding/signin
+
+  - label: إدخال الإيميل
+
+    label_en: Enter email
+    fill: "input[name='email']"
+    value: "{settings.email}"
+    optional: false
+
+  - label: CAPTCHA + الموافقة على الشروط
+
+    label_en: CAPTCHA + accept terms
+    kind: captcha
+    human: |
+      1) اكتب الحروف/الأرقام الظاهرة في الصورة (CAPTCHA)
+      2) حدّد خيار «I agree to the Terms & Conditions»
+      3) اضغط Get OTP
+    human_en: |
+      1) Type the characters shown in the image (CAPTCHA)
+      2) Tick "I agree to the Terms & Conditions"
+      3) Click Get OTP
+
+  - label: رمز التحقق من الإيميل
+
+    label_en: Email OTP
+    kind: otp
+    human: "أدخل رمز OTP المرسل إلى {settings.email} ثم اضغط تأكيد. إن كان هذا أول تسجيل فسيُطلب رقم الجوال ورمز SMS أيضاً."
+    human_en: "Enter the OTP sent to {settings.email} and confirm. On first sign-up you will also be asked for your mobile number and an SMS code."
+
+  # ---------- open the existing case
+  - label: فتح الطلبات
+    label_en: Open my applications
+    click: ["a:has-text('My Applications')", "button:has-text('My Applications')", "text=Applications", "text=Dashboard"]
+    optional: true
+    skip_if_missing: true
+    timeout: 8000
+  - label: فتح الطلب {settings.case_number}
+    label_en: Open case {settings.case_number}
+    click: ["text={settings.case_number}", "[title*='{settings.case_number}']"]
+  - label: التأكد من الطلب
+    label_en: Confirm the case
+    kind: manual
+    human: |
+      تأكد أن الطلب المفتوح هو رقم {settings.case_number} وباسم المتقدّم الصحيح.
+    human_en: |
+      Make sure the open application is case {settings.case_number} for the right applicant.
+  - label: قسم المستندات المطلوبة
+    label_en: Requested documents section
+    click: ["button:has-text('Missing')", "text=Missing Documents", "text=Pending Documents", "button:has-text('Upload')", "text=Action Required"]
+
+  - label: رفع المستندات المطلوبة
+    label_en: Upload requested documents
+    for_each: docs_all
+    steps:
+      - label: رفع المستند
+        label_en: Upload document
+        upload: ["input[type='file']"]
+        file: "{item.file}"
+      - label: حفظ
+        label_en: Save
+        click: ["button:has-text('Submit')", "button:has-text('Save')", "button:has-text('Upload')"]
+        optional: true
+        skip_if_missing: true
+        timeout: 5000
+
+  - stop: |
+      ✅ رُفعت المستندات المطلوبة للطلب {settings.case_number} — بدون رسوم إضافية.
+      يصل تأكيد الاستلام عادة خلال 48 ساعة على {settings.email}.
+    stop_en: |
+      ✅ Requested documents uploaded to case {settings.case_number} — no extra fee.
+      A receipt confirmation usually arrives within 48 hours at {settings.email}.

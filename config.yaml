@@ -1,0 +1,18 @@
+# Defaults for every applicant. Put an applicant.yaml in each applicant's
+# folder to override (email, phone, profession are per person).
+country: Saudi Arabia
+entity: Saudi Commission for Health Specialties (SCFHS)
+
+# profession: exact text as shown in the DataFlow dropdown (per applicant)
+profession: ""
+# profession_group drives the "missing documents" check:
+# physician | dentist | pharmacist | nurse | specialist | technician
+profession_group: ""
+
+email: ""
+phone: ""            # with country code, e.g. +9665XXXXXXXX
+mumaris_ref: ""      # Mumaris+ application number, if any
+
+use_ai: true         # needs ANTHROPIC_API_KEY in the environment
+ai_model: claude-sonnet-5-5
+max_file_mb: 5

@@ -1,0 +1,381 @@
+# DataFlow applicant portal flow (SCFHS) — edited as YAML, no code changes needed.
+#
+# Step actions:  goto | click | fill | select | check | upload | wait | human | for_each | stop
+#   fill/select/click/check/upload/wait take a Playwright selector (or a list of
+#   alternatives — the first visible one is used).
+#   value / file use templates:
+#     {applicant.surname} {applicant.given_names} {applicant.birth_date}
+#     {applicant.passport.passport_number} {settings.email} {settings.phone}
+#     {doc.degree.fields.institution}  {doc.degree.file}  {doc.passport.jpg}
+#     inside for_each:  {item.fields.employer}  {item.file}  {item.number}
+#   date_format: "%d/%m/%Y" converts YYYY-MM-DD to what the field expects.
+#
+# STATUS
+#   ✅ VERIFIED  = selectors read from the live portal (Dec 2026)
+#   🔧 CALIBRATE = best guess; confirm on the first real run with
+#                 `python run.py calibrate` and paste the real selectors here.
+#   If a selector is wrong the runner pauses and lets you do that step by hand.
+
+profile_dir: browser_profile
+portal_url: https://app.dataflowgroup.com/en/onboarding/signin
+
+steps:
+  # ---------- Sign in / sign up (passwordless: email + CAPTCHA + OTP) ✅ VERIFIED
+  - label: فتح بوابة داتافلو
+    label_en: Open the DataFlow portal
+    goto: https://app.dataflowgroup.com/en/onboarding/signin
+
+  - label: إدخال الإيميل
+
+    label_en: Enter email
+    fill: "input[name='email']"
+    value: "{settings.email}"
+    optional: false
+
+  - label: CAPTCHA + الموافقة على الشروط
+
+    label_en: CAPTCHA + accept terms
+    kind: captcha
+    human: |
+      1) اكتب الحروف/الأرقام الظاهرة في الصورة (CAPTCHA)
+      2) حدّد خيار «I agree to the Terms & Conditions»
+      3) اضغط Get OTP
+    human_en: |
+      1) Type the characters shown in the image (CAPTCHA)
+      2) Tick "I agree to the Terms & Conditions"
+      3) Click Get OTP
+
+  - label: رمز التحقق من الإيميل
+
+    label_en: Email OTP
+    kind: otp
+    human: "أدخل رمز OTP المرسل إلى {settings.email} ثم اضغط تأكيد. إن كان هذا أول تسجيل فسيُطلب رقم الجوال ورمز SMS أيضاً."
+    human_en: "Enter the OTP sent to {settings.email} and confirm. On first sign-up you will also be asked for your mobile number and an SMS code."
+
+  # ---------- New application 🔧 CALIBRATE
+  # Order on the current portal (DataFlow guide 2024+): Start Application ->
+  # authority -> package -> Personal details (passport scan + mobile OTP) ->
+  # Health License -> Employment -> Education -> Consent (LOA) -> Review -> Payment
+  - label: بدء طلب جديد
+    label_en: Start new application
+    click:
+      - "button:has-text('Start Application')"
+      - "a:has-text('Start Application')"
+      - "button:has-text('New Application')"
+      - "text=Start Verification"
+
+  - label: اختيار الدولة
+
+    label_en: Choose country
+    click:
+      - "button:has-text('{settings.territory}')"
+      - "text={settings.territory}"
+    optional: true
+    skip_if_missing: true
+    timeout: 6000
+
+  - label: البحث عن الجهة
+
+    label_en: Search authority
+    fill: ["input[placeholder*='Search' i]", "input[type='search']"]
+    value: "{settings.entity}"
+    optional: true
+    skip_if_missing: true
+    timeout: 6000
+
+  - label: اختيار الجهة
+
+    label_en: Choose authority
+    click:
+      - "text={settings.entity}"
+      - "[role='option']:has-text('{settings.entity}')"
+
+  - label: اختيار الباقة
+
+    label_en: Choose package
+    kind: manual
+    human: |
+      اختر الباقة: «{settings.package_hint}»
+      وإن كانت لديك مستندات إضافية فاضغط + لإضافتها، ثم اضغط Confirm / Proceed.
+    human_en: |
+      Choose the package: "{settings.package_hint_en}"
+      If you have additional documents click + to add them, then click Confirm / Proceed.
+
+  # ---------- Personal details
+  - label: رفع صفحة الجواز
+    label_en: Upload passport page
+    upload: ["input[type='file'][name*='passport' i]", "input[type='file'][accept*='image']", "input[type='file']"]
+    file: "{doc.passport.jpg}"
+    settle_ms: 6000
+
+  - label: الاسم الأول
+
+    label_en: First name
+    fill: ["input[name*='first' i]", "[aria-label*='First Name' i]"]
+    value: "{applicant.first_name}"
+  - label: الاسم الأوسط
+    label_en: Middle name
+    fill: ["input[name*='middle' i]", "[aria-label*='Middle Name' i]"]
+    value: "{applicant.middle_name}"
+  - label: اسم العائلة
+    label_en: Last name
+    fill: ["input[name*='last' i]", "input[name*='surname' i]", "[aria-label*='Last Name' i]"]
+    value: "{applicant.last_name}"
+  - label: رقم الجواز
+    label_en: Passport number
+    fill: ["input[name*='passport' i]:not([type='file'])", "[aria-label*='Passport Number' i]"]
+    value: "{applicant.passport.passport_number}"
+  - label: انتهاء الجواز
+    label_en: Passport expiry
+    fill: ["input[name*='expiry' i]", "[aria-label*='Expiry' i]"]
+    value: "{applicant.passport.expiry_date}"
+    date_format: "%d/%m/%Y"
+  - label: تاريخ إصدار الجواز
+    label_en: Passport issue date
+    fill: ["input[name*='issue' i]", "[aria-label*='Issue Date' i]"]
+    value: "{applicant.issue_date}"
+    date_format: "%d/%m/%Y"
+    timeout: 4000
+  - label: مكان الميلاد
+    label_en: Place of birth
+    fill: ["input[name*='placeofbirth' i]", "input[name*='birthplace' i]", "[aria-label*='Place of Birth' i]"]
+    value: "{applicant.place_of_birth}"
+    timeout: 4000
+  - label: تاريخ الميلاد
+    label_en: Date of birth
+    fill: ["input[name*='birth' i]", "input[name*='dob' i]", "[aria-label*='Date of Birth' i]"]
+    value: "{applicant.birth_date}"
+    date_format: "%d/%m/%Y"
+  - label: الجنس
+    label_en: Gender
+    select: ["[aria-label*='Gender' i]", "select[name*='gender' i]"]
+    value: "{applicant.gender}"
+  - label: الجنسية
+    label_en: Nationality
+    select: ["[aria-label*='Nationality' i]", "select[name*='national' i]"]
+    value: "{applicant.nationality_name}"
+  - label: رقم الموبايل
+    label_en: Mobile number
+    fill: ["input[type='tel']", "input[name*='mobile' i]", "input[name*='phone' i]"]
+    value: "{settings.phone}"
+  - label: الرقم المرجعي للجهة
+    label_en: Authority reference number
+    fill: ["input[name*='reference' i]", "input[name*='unique' i]", "[aria-label*='Reference' i]"]
+    value: "{settings.reference}"
+  - label: تأكيد الموبايل
+    label_en: Mobile OTP
+    kind: otp
+    human: "إن طلبت البوابة تأكيد الجوال: اضغط Send OTP وأدخل الرمز المرسل إلى {settings.phone}، ثم اضغط «تم»."
+    human_en: "If the portal asks to verify your mobile: click Send OTP, enter the code sent to {settings.phone}, then press Done."
+  - label: حفظ ومتابعة
+    label_en: Save & continue
+    click: ["button:has-text('Save & Continue')", "button:has-text('Save and Continue')", "button:has-text('Next')", "button:has-text('Continue')"]
+
+  # ---------- Health license 🔧 CALIBRATE
+  - label: التراخيص
+    label_en: Licenses
+    for_each: docs.license
+    steps:
+      - label: إضافة ترخيص
+        label_en: Add license
+        click: ["button:has-text('Add License')", "button:has-text('Add')"]
+        optional: true
+        skip_if_missing: true
+        timeout: 4000
+      - label: الجهة المانحة
+        label_en: Issuing authority
+        fill: ["input[name*='authority' i]", "input[name*='issuing' i]", "[aria-label*='Authority' i]"]
+        value: "{item.fields.issuing_authority}"
+      - label: دولة الترخيص
+        label_en: License country
+        select: ["[aria-label*='Country' i]"]
+        value: "{item.fields.country}"
+      - label: رقم الترخيص
+        label_en: License number
+        fill: ["input[name*='licen' i]", "input[name*='registration' i]", "[aria-label*='License Number' i]"]
+        value: "{item.fields.license_number}"
+      - label: تاريخ الإصدار
+        label_en: Issue date
+        fill: ["input[name*='issue' i]", "[aria-label*='Issue Date' i]"]
+        value: "{item.fields.issue_date}"
+        date_format: "%d/%m/%Y"
+      - label: تاريخ الانتهاء
+        label_en: Expiry date
+        fill: ["input[name*='expir' i]", "[aria-label*='Expiry Date' i]"]
+        value: "{item.fields.expiry_date}"
+        date_format: "%d/%m/%Y"
+      - label: رفع الترخيص
+        label_en: Upload license
+        upload: ["input[type='file']"]
+        file: "{item.file}"
+      - label: حفظ الترخيص
+        label_en: Save license
+        click: ["button:has-text('Save')", "button:has-text('Add')"]
+
+  # ---------- Employment 🔧 CALIBRATE
+  - label: الخبرات
+    label_en: Employment
+    for_each: docs.experience
+    steps:
+      - label: إضافة خبرة
+        label_en: Add employment
+        click: ["button:has-text('Add Employment')", "button:has-text('Add Experience')", "button:has-text('Add')"]
+        optional: true
+        skip_if_missing: true
+        timeout: 4000
+      - label: جهة العمل
+        label_en: Employer
+        fill: ["input[name*='employer' i]", "input[name*='organization' i]", "[aria-label*='Employer' i]"]
+        value: "{item.fields.employer}"
+      - label: عنوان جهة العمل
+        label_en: Employer address
+        fill: ["input[name*='address' i]", "[aria-label*='Address' i]"]
+        value: "{item.fields.employer_address}"
+      - label: الدولة
+        label_en: Country
+        select: ["[aria-label*='Country' i]"]
+        value: "{item.fields.country}"
+      - label: المدينة
+        label_en: City
+        fill: ["input[name*='city' i]"]
+        value: "{item.fields.city}"
+      - label: المسمى الوظيفي
+        label_en: Job title
+        fill: ["input[name*='designation' i]", "input[name*='title' i]", "[aria-label*='Designation' i]"]
+        value: "{item.fields.job_title}"
+      - label: من
+        label_en: From
+        fill: ["input[name*='start' i]", "input[name*='from' i]"]
+        value: "{item.fields.start_date}"
+        date_format: "%d/%m/%Y"
+      - label: إلى
+        label_en: To
+        fill: ["input[name*='end' i]", "input[name*='to' i]"]
+        value: "{item.fields.end_date}"
+        date_format: "%d/%m/%Y"
+      - label: بريد جهة العمل
+        label_en: Employer email
+        fill: ["input[name*='email' i]", "[aria-label*='Email' i]"]
+        value: "{item.fields.employer_email}"
+      - label: رفع شهادة الخبرة
+        label_en: Upload experience certificate
+        upload: ["input[type='file']"]
+        file: "{item.file}"
+      - label: حفظ الخبرة
+        label_en: Save employment
+        click: ["button:has-text('Save')", "button:has-text('Add')"]
+
+  # ---------- Education 🔧 CALIBRATE (one block per degree type)
+  - label: المؤهل — بكالوريوس
+    label_en: Education — degree
+    for_each: docs.degree
+    steps: &edu
+      - label: إضافة مؤهل
+        label_en: Add qualification
+        click: ["button:has-text('Add Education')", "button:has-text('Add')"]
+        optional: true
+        skip_if_missing: true
+        timeout: 4000
+      - label: اسم الجامعة
+        label_en: University
+        fill: ["input[name*='institution' i]", "input[name*='university' i]", "[aria-label*='Institution' i]"]
+        value: "{item.fields.institution}"
+      - label: الدولة
+        label_en: Country
+        select: ["[aria-label*='Country' i]"]
+        value: "{item.fields.country}"
+      - label: المدينة
+        label_en: City
+        fill: ["input[name*='city' i]", "[aria-label*='City' i]"]
+        value: "{item.fields.city}"
+      - label: الدرجة
+        label_en: Degree
+        fill: ["input[name*='degree' i]", "input[name*='qualification' i]", "[aria-label*='Qualification' i]"]
+        value: "{item.fields.degree_title}"
+      - label: التخصص
+        label_en: Major
+        fill: ["input[name*='major' i]", "input[name*='specialization' i]", "[aria-label*='Major' i]"]
+        value: "{item.fields.major}"
+      - label: تاريخ الالتحاق
+        label_en: Start date
+        fill: ["input[name*='start' i]", "input[name*='from' i]", "[aria-label*='Start Date' i]"]
+        value: "{item.fields.start_date}"
+        date_format: "%d/%m/%Y"
+      - label: تاريخ التخرج
+        label_en: Graduation date
+        fill: ["input[name*='end' i]", "input[name*='graduat' i]", "input[name*='to' i]", "[aria-label*='Graduation' i]"]
+        value: "{item.fields.graduation_date}"
+        date_format: "%d/%m/%Y"
+      - label: رفع الشهادة
+        label_en: Upload certificate
+        upload: ["input[type='file']"]
+        file: "{item.file}"
+      - label: حفظ المؤهل
+        label_en: Save qualification
+        click: ["button:has-text('Save')", "button:has-text('Add')"]
+
+  - label: الامتياز
+
+    label_en: Internship
+    for_each: docs.internship
+    steps: *edu
+  - label: الدراسات العليا
+    label_en: Postgraduate
+    for_each: docs.postgraduate
+    steps: *edu
+
+  - label: حسن السير المهني
+
+    label_en: Good standing
+    for_each: docs.good_standing
+    steps:
+      - label: رفع شهادة حسن السير
+        label_en: Upload good standing
+        upload: ["input[type='file'][name*='standing' i]", "input[type='file']"]
+        file: "{item.file}"
+
+  - label: إثبات تغيير الاسم
+
+    label_en: Name change proof
+    for_each: docs.name_change
+    steps:
+      - label: رفع إثبات الاسم
+        label_en: Upload name proof
+        upload: ["input[type='file'][name*='name' i]", "input[type='file']"]
+        file: "{item.file}"
+
+  # ---------- Letter of Authorization — always the applicant
+  - label: خطاب التفويض
+    label_en: Letter of Authorization
+    kind: signature
+    human: |
+      اقرأ خطاب التفويض (LOA) حتى النهاية، ووافق عليه بنفسك (Consent)، أو ارسم توقيعك إن طلبت البوابة ذلك.
+      ⚠️ هذا تفويض قانوني باسم المتقدّم.
+    human_en: |
+      Read the Letter of Authorization (LOA) to the end and accept it yourself (Consent), or draw your signature if asked.
+      ⚠️ This is a legal authorization in the applicant's name.
+
+  # ---------- Review — the runner stops before payment, always
+  - label: صفحة المراجعة
+    label_en: Review page
+    click: ["button:has-text('Review')", "button:has-text('Preview')", "button:has-text('Next')"]
+
+  - label: مراجعة نهائية
+
+    label_en: Final review
+    kind: manual
+    human: |
+      راجع صفحة Review Application بدقة ومطابقتها مع بيانات المراجعة.
+      وإن وُجد خطأ فعدّله في الصفحة مباشرة.
+    human_en: |
+      Check the Review Application page carefully against your review data.
+      Fix anything wrong directly on the page.
+
+  - stop: |
+      ✅ تمت تعبئة الطلب ورفع جميع المستندات.
+      💳 أكمل الدفع بنفسك في النافذة نفسها (Visa / MasterCard).
+      بعد الدفع احتفظ برقم المعاملة (DataFlow Case Number).
+    stop_en: |
+      ✅ The application is filled and all documents are uploaded.
+      💳 Complete the payment yourself in the same window (Visa / MasterCard).
+      After paying, keep your DataFlow Case Number.

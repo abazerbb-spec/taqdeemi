@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taqdeemi</title>
+<link rel="icon" href="/web/brand/logo.svg">
+<meta name="theme-color" content="#0f1419">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="logo-mark" src="/web/brand/logo.svg" alt="">
+    <div>
+      <div class="brand-title" data-i18n="brand"></div>
+      <div class="brand-sub" data-i18n="brandSub"></div>
+    </div>
+  </div>
+  <div class="top-center"><span class="sig"><span class="by">CREATED &amp; POWERED BY</span><span class="name">Abazar Bakheet</span></span></div>
+  <div class="top-actions">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="ar">العربية</button><button data-lang="en">English</button>
+    </div>
+    <button class="ghost" id="btnHistory" data-i18n="history"></button>
+    <button class="ghost" id="btnSettings" data-i18n="settings"></button>
+    <button class="ghost" id="btnAbout" data-i18n="about"></button>
+  </div>
+</header>
+
+<nav class="stepper" id="stepper">
+  <button data-step="1"><span>1</span><b data-i18n="st1"></b></button>
+  <button data-step="2"><span>2</span><b data-i18n="st2"></b></button>
+  <button data-step="3"><span>3</span><b data-i18n="st3"></b></button>
+  <button data-step="4"><span>4</span><b data-i18n="st4"></b></button>
+  <button data-step="5"><span>5</span><b data-i18n="st5"></b></button>
+</nav>
+
+<div class="ocr-banner hidden" id="ocrBanner">
+  <span class="ob-icon">⚠️</span>
+  <div class="ob-text"><b data-i18n="ocrMissing"></b><span data-i18n="ocrMissingSub"></span></div>
+  <button class="primary" id="btnInstallOcr" data-i18n="ocrInstall"></button>
+</div>
+<main>
+  <!-- STEP 1 -->
+  <section class="step" id="step1">
+    <div class="promo" id="promo">
+      <div class="promo-bg" aria-hidden="true">
+        <svg class="promo-net" viewBox="0 0 1200 360" preserveAspectRatio="none">
+          <g stroke="#7fe3ea" stroke-opacity=".35" fill="none" stroke-width="1.2">
+            <path d="M0 250 L120 180 L240 230 L360 120 L480 200 L600 90 L720 210 L840 110 L960 190 L1080 80 L1200 160"/>
+            <path d="M120 180 L170 300 L240 230 M360 120 L420 280 L480 200 M600 90 L650 260 L720 210 M840 110 L900 290 L960 190 M1080 80 L1130 240 L1200 160"/>
+            <path d="M0 90 L120 180 M240 230 L360 120 M480 200 L600 90 M720 210 L840 110 M960 190 L1080 80"/>
+          </g>
+          <g fill="#7fe3ea" fill-opacity=".7">
+            <circle cx="120" cy="180" r="4"/><circle cx="240" cy="230" r="4"/><circle cx="360" cy="120" r="4"/><circle cx="480" cy="200" r="4"/>
+            <circle cx="600" cy="90" r="4"/><circle cx="720" cy="210" r="4"/><circle cx="840" cy="110" r="4"/><circle cx="960" cy="190" r="4"/><circle cx="1080" cy="80" r="4"/>
+          </g>
+        </svg>
+        <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
+        <span class="shape plus p1">+</span><span class="shape plus p2">+</span><span class="shape plus p3">+</span>
+        <span class="shape hex h1"></span><span class="shape hex h2"></span>
+      </div>
+      <div class="promo-figure"><img src="/web/brand/logo.svg" alt=""><span class="ring"></span></div>
+      <div class="promo-slides" id="promoSlides" aria-live="polite"></div>
+      <div class="promo-nav"><div class="promo-dots" id="promoDots"></div></div>
+      <div class="promo-progress"><span id="promoBar"></span></div>
+    </div>
+    <h1 data-i18n="modeTitle"></h1>
+    <p class="lead" data-i18n="modeLead"></p>
+    <div class="mode-grid" id="modeGrid"></div>
+    <h1 data-i18n="s1Title" style="margin-top:30px"></h1>
+    <p class="lead" data-i18n="s1Lead"></p>
+    <div class="country-grid" id="countryGrid"></div>
+    <div id="authorityBox" class="hidden">
+      <h2 data-i18n="authority"></h2>
+      <div class="auth-grid" id="authGrid"></div>
+    </div>
+    <div id="authInfo" class="hidden"></div>
+    <div class="actions"><button class="primary" id="toStep2" disabled data-i18n="next"></button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step hidden" id="step2">
+    <h1 data-i18n="s2Title"></h1>
+    <p class="lead" data-i18n="s2Lead"></p>
+    <div class="card existing-box hidden" id="existingBox">
+      <div class="callout info" id="existingNote"></div>
+      <div class="form-grid">
+        <label><span><span data-i18n="caseNumber"></span> <b class="req">*</b></span>
+          <input type="text" id="fCase" placeholder="SCFHS-XXXXXXXX" dir="ltr">
+          <small data-i18n="caseHint"></small>
+        </label>
+        <label><span><span data-i18n="passportNoReg"></span> <b class="req">*</b></span>
+          <input type="text" id="fPassportNo" placeholder="P12345678" dir="ltr">
+          <small data-i18n="passportNoHint"></small>
+        </label>
+      </div>
+      <h3 style="margin-top:16px"><span id="addonTitle"></span> <b class="req">*</b></h3>
+      <div class="addon-types" id="addonTypes"></div>
+    </div>
+    <div class="card form-grid">
+      <label><span><span id="emailLabel" data-i18n="email"></span> <b class="req">*</b></span>
+        <input type="email" id="fEmail" placeholder="name@gmail.com" dir="ltr">
+        <small data-i18n="emailHint"></small>
+      </label>
+      <label><span><span data-i18n="phone"></span> <b class="req" id="phoneReq">*</b></span>
+        <input type="tel" id="fPhone" placeholder="+9665XXXXXXXX" dir="ltr">
+        <small data-i18n="phoneHint"></small>
+      </label>
+      <label><span><span data-i18n="group"></span> <b class="req" id="groupReq">*</b></span>
+        <select id="fGroup"></select>
+      </label>
+      <label><span data-i18n="profession"></span>
+        <input type="text" id="fProfession" placeholder="General Practitioner" dir="ltr">
+        <small data-i18n="professionHint"></small>
+      </label>
+      <label id="refWrap" class="hidden"><span><span id="refLabel"></span> <b class="req hidden" id="refReq">*</b></span>
+        <input type="text" id="fRef" dir="ltr">
+      </label>
+    </div>
+    <div id="pkgHint" class="hint hidden"></div>
+    <div class="actions">
+      <button class="ghost" data-go="1" data-i18n="back"></button>
+      <button class="primary" id="toStep3" data-i18n="next"></button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step hidden" id="step3">
+    <h1 data-i18n="s3Title"></h1>
+    <p class="lead" data-i18n="s3Lead"></p>
+    <div class="slots" id="slots"></div>
+    <div class="auto-drop" id="autoDrop">
+      <div class="auto-icon">✨</div>
+      <div><b data-i18n="autoTitle"></b><br><span data-i18n="autoDesc"></span></div>
+      <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp" hidden>
+      <div class="file-list" data-slot="auto"></div>
+    </div>
+    <div class="actions">
+      <button class="ghost" data-go="2" data-i18n="back"></button>
+      <button class="primary big" id="btnAnalyze" data-i18n="analyze"></button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step hidden" id="step4">
+    <div id="analyzing" class="analyzing hidden">
+      <div class="spinner"></div>
+      <h2 data-i18n="analyzingTitle"></h2>
+      <p data-i18n="analyzingDesc"></p>
+      <pre id="analyzeLog"></pre>
+    </div>
+    <div id="review" class="hidden">
+      <div class="review-head">
+        <div>
+          <h1 data-i18n="s4Title"></h1>
+          <p class="lead" data-i18n="s4Lead"></p>
+        </div>
+        <div id="statusBadge"></div>
+      </div>
+      <div class="review-grid">
+        <div>
+          <div class="card" id="applicantCard"></div>
+          <div id="docCards"></div>
+        </div>
+        <aside>
+          <div class="card sticky">
+            <h3 data-i18n="notes"></h3>
+            <div id="issues"></div>
+            <hr>
+            <h3 data-i18n="costTitle"></h3>
+            <div id="pkgSide" class="pkg-side"></div>
+            <div class="stack">
+              <button class="ghost" id="btnSave" data-i18n="save"></button>
+              <button class="ghost" id="btnReanalyze" data-i18n="reanalyze"></button>
+              <button class="primary big" id="toStep5" data-i18n="startApply"></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step hidden" id="step5">
+    <h1 data-i18n="s5Title"></h1>
+    <p class="lead" data-i18n="s5Lead"></p>
+    <div class="you-do">
+      <div><span>🧩</span><b data-i18n="ydCaptcha"></b></div>
+      <div><span>🔐</span><b data-i18n="ydOtp"></b></div>
+      <div><span>✍️</span><b data-i18n="ydLoa"></b></div>
+      <div><span>💳</span><b data-i18n="ydPay"></b></div>
+    </div>
+    <div class="run-controls">
+      <button class="ghost" id="btnDry" data-i18n="dryRun"></button>
+      <button class="primary big" id="btnRun" data-i18n="runNow"></button>
+    </div>
+    <div class="run-panel">
+      <div class="run-state" id="runState"></div>
+      <pre id="runLog"></pre>
+    </div>
+  </section>
+</main>
+
+<!-- waiting modal -->
+<div class="modal hidden" id="waitModal">
+  <div class="modal-box">
+    <div class="modal-icon" id="waitIcon">🖐️</div>
+    <h2 id="waitTitle"></h2>
+    <div class="modal-msg" id="waitMsg"></div>
+    <p class="muted" data-i18n="waitHelp"></p>
+    <button class="primary big" id="btnContinue" data-i18n="doneContinue"></button>
+  </div>
+</div>
+
+<!-- settings modal -->
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-box">
+    <h2 data-i18n="settingsTitle"></h2>
+    <label class="block"><span data-i18n="apiKey"></span>
+      <input type="password" id="sKey" placeholder="sk-ant-..." dir="ltr">
+      <small id="sKeyState"></small>
+    </label>
+    <label class="check"><input type="checkbox" id="sAI"> <span data-i18n="useAI"></span></label>
+    <p class="muted" data-i18n="noKeyNote"></p>
+    <hr>
+    <h3 data-i18n="serviceFees"></h3>
+    <div class="form-grid">
+      <label><span data-i18n="feeBasic"></span><input type="number" min="0" step="10" id="sFeeBasic" dir="ltr"></label>
+      <label><span data-i18n="feeFull"></span><input type="number" min="0" step="10" id="sFeeFull" dir="ltr"></label>
+    </div>
+    <div class="form-grid" style="margin-top:12px">
+      <label><span data-i18n="feeAddon"></span><input type="number" min="0" step="10" id="sFeeAddon" dir="ltr"></label>
+      <label><span data-i18n="feeMissing"></span><input type="number" min="0" step="10" id="sFeeMissing" dir="ltr"></label>
+    </div>
+    <p class="muted" data-i18n="feeRule"></p>
+    <hr>
+    <h3 data-i18n="contactTitle"></h3>
+    <div class="form-grid">
+      <label><span data-i18n="contactWa"></span><input type="tel" id="sWa" placeholder="+9665XXXXXXXX" dir="ltr"></label>
+      <label><span data-i18n="contactMail"></span><input type="email" id="sMail" placeholder="name@gmail.com" dir="ltr"></label>
+    </div>
+    <div class="actions"><button class="ghost" data-close data-i18n="cancel"></button><button class="primary" id="btnSaveSettings" data-i18n="saveBtn"></button></div>
+  </div>
+</div>
+
+<!-- history modal -->
+<div class="modal hidden" id="historyModal">
+  <div class="modal-box wide">
+    <h2 data-i18n="historyTitle"></h2>
+    <div id="historyList"></div>
+    <div class="actions"><button class="ghost" data-close data-i18n="close"></button><button class="primary" id="btnNew" data-i18n="newApplicant"></button></div>
+  </div>
+</div>
+
+<!-- about -->
+<div class="modal hidden" id="aboutModal">
+  <div class="modal-box about">
+    <div id="aboutPhoto"></div>
+    <div class="about-name" id="aboutName"></div>
+    <div class="about-ver" id="aboutVer"></div>
+    <p class="muted" data-i18n="aboutDesc" style="margin:10px 0 0"></p>
+    <div><span class="sig stacked"><span class="by">CREATED &amp; POWERED BY</span><span class="name">Abazar Bakheet</span></span></div>
+    <div class="about-btns">
+      <a class="btn-wa" id="aboutWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn-mail" id="aboutMail">✉️ Email</a>
+    </div>
+    <div class="phone-access" id="phoneAccess"></div>
+    <div class="actions"><button class="ghost" data-close data-i18n="close"></button></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span class="sig stacked"><span class="by">CREATED &amp; POWERED BY</span><span class="name">Abazar Bakheet</span></span>
+  <div class="copyright" id="copyright"></div>
+</footer>
+
+<div class="toast hidden" id="toast"></div>
+<script src="/web/i18n.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

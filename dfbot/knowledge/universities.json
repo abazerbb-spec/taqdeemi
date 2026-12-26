@@ -1,0 +1,535 @@
+[
+ {
+  "en": "University of Khartoum",
+  "ar": "جامعة الخرطوم",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "U of K",
+   "UofK",
+   "Khartoum University"
+  ]
+ },
+ {
+  "en": "Sudan University of Science and Technology",
+  "ar": "جامعة السودان للعلوم والتكنولوجيا",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "SUST",
+   "Sudan University of Science & Technology"
+  ]
+ },
+ {
+  "en": "University of Science and Technology",
+  "ar": "جامعة العلوم والتقانة",
+  "city": "Omdurman",
+  "country": "Sudan",
+  "aliases": [
+   "University of Science & Technology",
+   "UST Omdurman",
+   "Omdurman University of Science and Technology"
+  ]
+ },
+ {
+  "en": "University of Medical Sciences and Technology",
+  "ar": "جامعة العلوم الطبية والتكنولوجيا",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "UMST",
+   "University of Medical Sciences & Technology"
+  ]
+ },
+ {
+  "en": "Omdurman Islamic University",
+  "ar": "جامعة أم درمان الإسلامية",
+  "city": "Omdurman",
+  "country": "Sudan",
+  "aliases": [
+   "Omdurman Islamic Univ"
+  ]
+ },
+ {
+  "en": "Al-Neelain University",
+  "ar": "جامعة النيلين",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Al Neelain University",
+   "Alneelain University",
+   "Neelain University"
+  ]
+ },
+ {
+  "en": "University of Gezira",
+  "ar": "جامعة الجزيرة",
+  "city": "Wad Medani",
+  "country": "Sudan",
+  "aliases": [
+   "Gezira University",
+   "University of El Gezira"
+  ]
+ },
+ {
+  "en": "Ahfad University for Women",
+  "ar": "جامعة الأحفاد للبنات",
+  "city": "Omdurman",
+  "country": "Sudan",
+  "aliases": [
+   "Ahfad University"
+  ]
+ },
+ {
+  "en": "Omdurman Ahlia University",
+  "ar": "جامعة أم درمان الأهلية",
+  "city": "Omdurman",
+  "country": "Sudan",
+  "aliases": [
+   "Ahlia University"
+  ]
+ },
+ {
+  "en": "National Ribat University",
+  "ar": "جامعة الرباط الوطني",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Alribat University",
+   "Al Ribat National University"
+  ]
+ },
+ {
+  "en": "Karary University",
+  "ar": "جامعة كرري",
+  "city": "Omdurman",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "Alzaiem Alazhari University",
+  "ar": "جامعة الزعيم الأزهري",
+  "city": "Khartoum North",
+  "country": "Sudan",
+  "aliases": [
+   "Al Zaiem Alazhari University",
+   "Al-Zaeim Al-Azhari University"
+  ]
+ },
+ {
+  "en": "University of Bahri",
+  "ar": "جامعة بحري",
+  "city": "Khartoum North",
+  "country": "Sudan",
+  "aliases": [
+   "Bahri University"
+  ]
+ },
+ {
+  "en": "International University of Africa",
+  "ar": "جامعة أفريقيا العالمية",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "IUA"
+  ]
+ },
+ {
+  "en": "Sudan International University",
+  "ar": "جامعة السودان العالمية",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "SIU"
+  ]
+ },
+ {
+  "en": "Elrazi University",
+  "ar": "جامعة الرازي",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Al Razi University",
+   "Alrazi University"
+  ]
+ },
+ {
+  "en": "Ibn Sina University",
+  "ar": "جامعة ابن سينا",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "Future University",
+  "ar": "جامعة المستقبل",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Future University of Sudan"
+  ]
+ },
+ {
+  "en": "University of Garden City",
+  "ar": "جامعة جاردن سيتي",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Garden City College for Science and Technology"
+  ]
+ },
+ {
+  "en": "AlMughtaribeen University",
+  "ar": "جامعة المغتربين",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Al Mughtaribeen University"
+  ]
+ },
+ {
+  "en": "Nile Valley University",
+  "ar": "جامعة وادي النيل",
+  "city": "Atbara",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "University of Kordofan",
+  "ar": "جامعة كردفان",
+  "city": "El Obeid",
+  "country": "Sudan",
+  "aliases": [
+   "Kordofan University"
+  ]
+ },
+ {
+  "en": "Shendi University",
+  "ar": "جامعة شندي",
+  "city": "Shendi",
+  "country": "Sudan",
+  "aliases": [
+   "University of Shendi"
+  ]
+ },
+ {
+  "en": "University of Sinnar",
+  "ar": "جامعة سنار",
+  "city": "Sennar",
+  "country": "Sudan",
+  "aliases": [
+   "University of Sennar",
+   "Sennar University"
+  ]
+ },
+ {
+  "en": "University of Kassala",
+  "ar": "جامعة كسلا",
+  "city": "Kassala",
+  "country": "Sudan",
+  "aliases": [
+   "Kassala University"
+  ]
+ },
+ {
+  "en": "University of Dongola",
+  "ar": "جامعة دنقلا",
+  "city": "Dongola",
+  "country": "Sudan",
+  "aliases": [
+   "Dongola University"
+  ]
+ },
+ {
+  "en": "Red Sea University",
+  "ar": "جامعة البحر الأحمر",
+  "city": "Port Sudan",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "Blue Nile University",
+  "ar": "جامعة النيل الأزرق",
+  "city": "Ad-Damazin",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "University of Nyala",
+  "ar": "جامعة نيالا",
+  "city": "Nyala",
+  "country": "Sudan",
+  "aliases": [
+   "Nyala University"
+  ]
+ },
+ {
+  "en": "University of El Fasher",
+  "ar": "جامعة الفاشر",
+  "city": "El Fasher",
+  "country": "Sudan",
+  "aliases": [
+   "Al Fashir University",
+   "El Fasher University"
+  ]
+ },
+ {
+  "en": "El Imam El Mahdi University",
+  "ar": "جامعة الإمام المهدي",
+  "city": "Kosti",
+  "country": "Sudan",
+  "aliases": [
+   "Imam Elmahdi University"
+  ]
+ },
+ {
+  "en": "University of Al-Butana",
+  "ar": "جامعة البطانة",
+  "city": "Rufaa",
+  "country": "Sudan",
+  "aliases": [
+   "University of Albutana",
+   "Butana University"
+  ]
+ },
+ {
+  "en": "University of Bakht Alruda",
+  "ar": "جامعة بخت الرضا",
+  "city": "Ed Dueim",
+  "country": "Sudan",
+  "aliases": [
+   "University of Bakht Al-Ruda"
+  ]
+ },
+ {
+  "en": "University of the Holy Quran and Islamic Sciences",
+  "ar": "جامعة القرآن الكريم والعلوم الإسلامية",
+  "city": "Omdurman",
+  "country": "Sudan",
+  "aliases": [
+   "Holy Quran University"
+  ]
+ },
+ {
+  "en": "University of Dalanj",
+  "ar": "جامعة الدلنج",
+  "city": "Dilling",
+  "country": "Sudan",
+  "aliases": [
+   "Dalanj University"
+  ]
+ },
+ {
+  "en": "University of West Kordofan",
+  "ar": "جامعة غرب كردفان",
+  "city": "Al-Fula",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "University of Zalingei",
+  "ar": "جامعة زالنجي",
+  "city": "Zalingei",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "University of Gadarif",
+  "ar": "جامعة القضارف",
+  "city": "Gedaref",
+  "country": "Sudan",
+  "aliases": [
+   "Gedaref University",
+   "Al Gadarif University"
+  ]
+ },
+ {
+  "en": "Open University of Sudan",
+  "ar": "جامعة السودان المفتوحة",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "Nile University",
+  "ar": "جامعة النيل",
+  "city": "Khartoum North",
+  "country": "Sudan",
+  "aliases": [
+   "Nile University Sudan"
+  ]
+ },
+ {
+  "en": "Mashreq University",
+  "ar": "جامعة المشرق",
+  "city": "Khartoum North",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "Napata College",
+  "ar": "كلية نبتة",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "Nahda College",
+  "ar": "كلية النهضة",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "National College for Medical and Technical Studies",
+  "ar": "الكلية الوطنية للعلوم الطبية والتقنية",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "NCMTS"
+  ]
+ },
+ {
+  "en": "Khartoum College of Medical Sciences",
+  "ar": "كلية الخرطوم للعلوم الطبية",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "KCMS"
+  ]
+ },
+ {
+  "en": "Sharg Elniel College",
+  "ar": "كلية شرق النيل",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Sharq El Neal College",
+   "Sharq Alneel College"
+  ]
+ },
+ {
+  "en": "Bayan College for Science and Technology",
+  "ar": "كلية بيان للعلوم والتكنولوجيا",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "Alyarmouk College",
+  "ar": "كلية اليرموك",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Al Yarmouk College"
+  ]
+ },
+ {
+  "en": "Wad Medani Ahlia University",
+  "ar": "جامعة ود مدني الأهلية",
+  "city": "Wad Medani",
+  "country": "Sudan",
+  "aliases": [
+   "Wad Medani Ahlia College"
+  ]
+ },
+ {
+  "en": "National College of Khartoum",
+  "ar": "كلية الخرطوم الوطنية",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "NCK"
+  ]
+ },
+ {
+  "en": "Public Health Institute",
+  "ar": "معهد الصحة العامة",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": []
+ },
+ {
+  "en": "Academy of Health Sciences",
+  "ar": "أكاديمية العلوم الصحية",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "aliases": [
+   "Academy of Health Sciences Sudan"
+  ]
+ },
+ {
+  "en": "Cairo University",
+  "ar": "جامعة القاهرة",
+  "city": "Cairo",
+  "country": "Egypt",
+  "aliases": []
+ },
+ {
+  "en": "Ain Shams University",
+  "ar": "جامعة عين شمس",
+  "city": "Cairo",
+  "country": "Egypt",
+  "aliases": []
+ },
+ {
+  "en": "Alexandria University",
+  "ar": "جامعة الإسكندرية",
+  "city": "Alexandria",
+  "country": "Egypt",
+  "aliases": []
+ },
+ {
+  "en": "Al-Azhar University",
+  "ar": "جامعة الأزهر",
+  "city": "Cairo",
+  "country": "Egypt",
+  "aliases": [
+   "Al Azhar University"
+  ]
+ },
+ {
+  "en": "Mansoura University",
+  "ar": "جامعة المنصورة",
+  "city": "Mansoura",
+  "country": "Egypt",
+  "aliases": []
+ },
+ {
+  "en": "Assiut University",
+  "ar": "جامعة أسيوط",
+  "city": "Assiut",
+  "country": "Egypt",
+  "aliases": []
+ },
+ {
+  "en": "Zagazig University",
+  "ar": "جامعة الزقازيق",
+  "city": "Zagazig",
+  "country": "Egypt",
+  "aliases": []
+ },
+ {
+  "en": "Tanta University",
+  "ar": "جامعة طنطا",
+  "city": "Tanta",
+  "country": "Egypt",
+  "aliases": []
+ },
+ {
+  "en": "University of Jordan",
+  "ar": "الجامعة الأردنية",
+  "city": "Amman",
+  "country": "Jordan",
+  "aliases": []
+ },
+ {
+  "en": "Jordan University of Science and Technology",
+  "ar": "جامعة العلوم والتكنولوجيا الأردنية",
+  "city": "Irbid",
+  "country": "Jordan",
+  "aliases": [
+   "JUST"
+  ]
+ }
+]
