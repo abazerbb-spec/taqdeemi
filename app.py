@@ -268,7 +268,7 @@ def lan_ip() -> str:
 
 @app.before_request
 def pin_gate():
-    if _is_local() or request.path in ("/login",) or request.path.startswith("/web/fonts") or request.path.startswith("/web/brand"):
+    if _is_local() or request.path in ("/login",) or request.path == "/web/app.css" or request.path.startswith("/web/fonts") or request.path.startswith("/web/brand"):
         return None
     s = load_settings()
     if not s.get("allow_phone"):
@@ -293,7 +293,7 @@ def login():
     return f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{APP_NAME}</title><link rel="stylesheet" href="/web/app.css"></head><body>
 <main style="max-width:420px;text-align:center;padding-top:60px"><img src="/web/brand/logo.svg" style="width:96px">
-<h1 style="margin-top:14px">تقديمي · Taqdeemi</h1><p class="muted">أدخل رمز الدخول الظاهر في «حول البرنامج» على الكمبيوتر<br>Enter the access PIN shown on the computer</p>
+<h1 style="margin-top:14px">تقديمي · Taqdeemi</h1><p class="muted">أدخل رمز الدخول<br>Enter your access PIN</p>
 <form method="post" class="card"><input name="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="width:100%;font-size:26px;text-align:center;letter-spacing:.3em" autofocus>
 <button class="primary big" style="width:100%;margin-top:14px">دخول · Enter</button><p style="color:var(--err)">{err}</p></form>
 <span class="sig stacked" style="font-size:15px"><span class="by">CREATED &amp; POWERED BY</span><span class="name">Abazar Bakheet</span></span></main></body></html>"""
